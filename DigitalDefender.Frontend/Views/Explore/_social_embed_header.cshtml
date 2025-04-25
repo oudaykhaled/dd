@@ -1,0 +1,30 @@
+﻿@using DigitalDefender.Infrastructure.Models
+@model SocialEmbedModel
+
+@{
+    Layout = null;
+    string icon = "", description = "";
+}
+@{
+    switch (Model.PostType)
+    {
+        case PostType.Post:
+            icon = "fas fa-share-alt";
+            description = "Distribute our curated content to your network and groups to educate and inform others.";
+            break;
+        case PostType.Reply:
+            icon = "fas fa-envelope";
+            description = "Use our ready-made responses to quickly engage in online discussions about Palestine.";
+            break;
+        case PostType.Report:
+            icon = "fas fa-exclamation-circle";
+            description = "Defend the truth by reporting any content that misrepresents or harms Palestine's image.";
+            break;
+    }
+}
+<div class="embed-header">
+    <i class="icon @icon"></i>
+    <div class="embed-header-description">
+        @description
+    </div>
+</div>

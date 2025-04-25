@@ -1,0 +1,52 @@
+﻿@using DigitalDefender.Frontend.Helpers
+@using DigitalDefender.Infrastructure.Models
+@inject ISocialUrlValidator _socialUrlValidator
+@model SocialEmbedModel
+@{
+    string regex = "", placeHolder = "";
+}
+@{
+    regex = _socialUrlValidator.RegexPattern(Model.SocialType);
+
+    switch (Model.SocialType)
+    {
+        case SocialType.Instagram:
+            placeHolder = "Instagram post URL";
+            break;
+        case SocialType.Facebook:
+            placeHolder = "Facebook post URL";
+            break;
+        case SocialType.TikTok:
+            placeHolder = "Tiktok post URL";
+            break;
+        case SocialType.Twitter:
+            placeHolder = "Twitter post URL";
+            break;
+    }
+}
+<div class="social-step">
+    <div class="social-step-number">
+        1
+    </div>
+    <div>Download the content before so you can publish it.</div>
+</div>
+<div class="social-step">
+    <button onclick="DownloadContent()" class="social-step-action">Download Content</button>
+    <button onclick="DownloadContent()" class="social-step-icon"><i class="fas fa-download"></i></button>
+</div>
+<div class="social-step disabled">
+    <div class="social-step-number">
+        2
+    </div>
+    <div>Paste the URL of your uploaded content, then click on '<strong>Confirm Post</strong>' to confirm that you posted content.</div>
+</div>
+<div class="social-step disabled">
+    <i class="fa fa-link icon"></i>
+    <input placeholder="@placeHolder" id="social-user-link" class="social-step-action-link" type="text" readonly />
+</div>
+<div class="social-step disabled">
+    <button id="social-share-action" class="social-step-action confirm">Confirm Post.</button>
+</div>
+<input id="social-link" type="hidden" value="@Model.Link" />
+<input id="social-attach" type="hidden" value="@Url.Action("Download", "Explore", new { guid = Model.Attachment})" />
+<input type="hidden" name="regex" id="regex" value="@regex" />

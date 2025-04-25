@@ -1,0 +1,14 @@
+﻿@model SocialEmbedModel
+@{
+    Layout = null;
+}
+<div class="container">
+    @Html.Partial("~/Views/Explore/_social_embed_header.cshtml", Model)
+    <div class="embed-content">
+        <div class="social-embed-container no-content">
+            <div class="social-embed no-content">No content available, please try again later.</div>
+        </div>
+        <div class="social-action">
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿@using DigitalDefender.Frontend.Helpers
+@inject ISessionHelper _sessionHelper;
+
+<header id="page-topbar">
+    <div class="layout-width">
+        <div class="navbar-header">
+            <div class="d-flex">
+                <!-- LOGO -->
+                <div class="navbar-brand-box horizontal-logo">
+                    <a href="@Url.Action("Index", "CMS")" class="logo logo-dark">
+                        <span class="logo-sm">
+                            <img src="" alt="" height="22">
+                        </span>
+                        <span class="logo-lg">
+                            <img src="" alt="" height="64">
+                        </span>
+                    </a>
+                </div>
+
+                <button type="button" class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger"
+                        id="topnav-hamburger-icon">
+                    <span class="hamburger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <div class="ms-1 header-item d-none d-sm-flex">
+                    <button type="button" class="btn btn-icon btn-topbar rounded-circle"
+                            data-toggle="fullscreen">
+                        <i class='bx bx-fullscreen fs-22'></i>
+                    </button>
+                </div>              
+                <div class="dropdown ms-sm-3 header-item topbar-user">
+                    <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                        <div class="d-flex align-items-center">
+
+                            <div class="avatar-sm flex-shrink-0">
+                                <div class="avatar-title bg-soft-danger text-danger rounded-circle">
+                                    @_sessionHelper.User.FirstName[0]@(!string.IsNullOrWhiteSpace(_sessionHelper.User.LastName) ? _sessionHelper.User.LastName[0] : "")
+                                </div>
+                            </div>
+                            <span class="text-start ms-xl-2">
+                                <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">@_sessionHelper.User.FirstName @_sessionHelper.User.LastName</span>
+                                <span class="d-none d-xl-block ms-1 fs-12 text-muted user-name-sub-text">@_sessionHelper.Role.Name</span>
+                            </span>
+                        </div>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <!-- item-->
+                        <h6 class="dropdown-header">Welcome @_sessionHelper.User.FirstName @_sessionHelper.User.LastName!</h6>
+                        <a class="dropdown-item" href="@Url.Action("Logout", "CMS")">
+                            <i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span class="align-middle" data-key="t-logout">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

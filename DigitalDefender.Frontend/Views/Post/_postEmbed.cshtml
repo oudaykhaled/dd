@@ -1,0 +1,50 @@
+﻿@using DigitalDefender.Infrastructure.Models
+@using System.Web
+@using System.Text.RegularExpressions
+@model SocialEmbedModel
+@{
+    Layout = null;
+    string embed = Model.Embed;
+}
+@{
+    switch (Model.SocialType)
+    {
+        case SocialType.Instagram:
+            embed = @"<iframe class='instagram-media instagram-media-rendered' id='instagram-embed-0' src='https://www.instagram.com/reel/{0}/embed/captioned/?cr=1&amp;v=14&amp;wp=540' allowtransparency='true' allowfullscreen='true' frameborder='0' height='1041' data-instgrm-payload-id='instagram-media-payload-0' scrolling='no' style='background: white; max-width: 540px; width: calc(100% - 2px); border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px 0px 12px; min-width: 326px; padding: 0px;'></iframe>";
+            embed = string.Format(embed, GetInstaId(Model.Link));
+            break;
+        case SocialType.Facebook:
+            embed = @"<iframe src='https://www.facebook.com/plugins/video.php?height=476&href={0}&show_text=false&width=380&t=0' width='380' height='476' style='border:none;overflow:hidden' scrolling='no' frameborder='0' allowfullscreen='true' allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share' allowFullScreen='true'></iframe>";
+            embed = string.Format(embed, HttpUtility.UrlEncode(Model.Link));
+            break;
+    }
+}
+<div class="social-embed-container">
+    <div class="social-embed">
+        @if (!string.IsNullOrWhiteSpace(embed))
+        {
+            @Html.Raw(embed)
+        }
+        else
+        {
+            <label for="Message" class="form-label">No content is available for the provided link. This could be due to a Content Warning or an issue with the link. Please check and try again.</label>
+        }
+    </div>
+</div>
+@{
+    string GetInstaId(string link)
+    {
+        // Define the regex pattern to match the post/video ID
+        string pattern = @"\/(?:reel|p)\/([A-Za-z0-9_-]+)\/?";
+
+        // Match the pattern
+        Match match = Regex.Match(link, pattern);
+
+        if (match.Success)
+        {
+            return match.Groups[1].Value;
+        }
+
+        return null; // Return null if no match
+    }
+}

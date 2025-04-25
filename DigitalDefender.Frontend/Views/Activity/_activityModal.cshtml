@@ -1,0 +1,139 @@
+﻿@using DigitalDefender.Domain.Models.Response
+@using DigitalDefender.Infrastructure.Models
+@model ActivityResponse
+
+@{
+    Layout = null;
+
+    List<PostTypeResponse> postTypes = ViewBag.Types != null ? (List<PostTypeResponse>)ViewBag.Types : new List<PostTypeResponse>();
+    List<SocialTypeResponse> socialTypes = ViewBag.SocialTypes != null ? (List<SocialTypeResponse>)ViewBag.SocialTypes : new List<SocialTypeResponse>();
+    SocialEmbedModel socialEmbedModel = ViewBag.SocialEmbed != null ? (SocialEmbedModel)ViewBag.SocialEmbed : new SocialEmbedModel();
+    SocialEmbedModel socialEmbedModelLink = ViewBag.SocialEmbedLink != null ? (SocialEmbedModel)ViewBag.SocialEmbedLink : new SocialEmbedModel();
+    bool readOnly = ViewBag.ReadOnly != null ? (bool)ViewBag.ReadOnly : false;
+}
+
+@if (Model != null)
+{
+    <input type="hidden" name="Guid" value="@Model.Guid" />
+}
+<div class="modal fade" id="viewActivityModal" tabindex="-1" aria-labelledby="viewActivityModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0">
+            <div class="modal-header p-3 bg-soft-info">
+                <h5 class="modal-title" id="viewActivityModalLabel">View Activity</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-lg-12">
+                        <label for="Type" class="form-label">Device / Email : @(!string.IsNullOrWhiteSpace(Model.User.Device) ? Model.User.Device : Model.User.Email)</label>
+                    </div>
+                    <div class="col-lg-12">
+                        <div>
+                            @if (!readOnly)
+                            {
+                                <label for="Type" class="form-label">Select Type*</label>
+
+                                <select class="form-control js-modal-select2 required" name="Type" id="Type">
+                                    @if (postTypes.Count() > 0)
+                                    {
+                                        <!option value="" selected disabled>Select Type</!option>
+                                        foreach (var postType in postTypes)
+                                        {
+                                            <!option @(Model != null && Model.TypeValue == postType.Id ? "Selected" : "") value="@postType.Id">@postType.Name </!option>
+                                        }
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <label for="Type" class="form-label">Type : @Model.Type</label>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div>
+                            @if (!readOnly)
+                            {
+                                <label for="SocialType" class="form-label">Select Social Type*</label>
+                                <select class="form-control js-modal-select2 required" name="SocialType" id="SocialType">
+                                    @if (socialTypes.Count() > 0)
+                                    {
+                                        <!option value="" selected disabled>Select Social Type</!option>
+                                        foreach (var socialType in socialTypes)
+                                        {
+                                            <!option @(Model != null && Model.SocialTypeValue == socialType.Id ? "Selected" : "") value="@socialType.Id">@socialType.Name </!option>
+                                        }
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <label for="Type" class="form-label">SocialType : @Model.SocialType</label>
+                            }
+                        </div>
+                    </div>
+                    <!--end col-->
+                    <div class="col-lg-12">
+                        <label for="Title" class="form-label">Post Link</label>
+                        <input type="text" @(readOnly ? "readonly" : "") class="form-control required" id="PostLink" name="Link"
+                               placeholder="Post link" value="@(Model != null ? Model.PostLink : "")">
+                    </div>
+                    @if (Model.Guid != Guid.Empty && !string.IsNullOrWhiteSpace(Model.PostLink))
+                    {
+                        <div class="col-lg-12">
+                            <label for="Title" class="form-label">Post</label>
+                            @Html.Partial("~/Views/Post/_postEmbed.cshtml", socialEmbedModel)
+                        </div>
+                    }
+                    @{
+                        switch ((PostType)Model.TypeValue)
+                        {
+                            case PostType.Post:
+                                <div class="col-lg-12">
+                                    <label for="Title" class="form-label">Link</label>
+                                    <input type="text" @(readOnly ? "readonly" : "") class="form-control required" id="Link" name="Link"
+                                           placeholder="link" value="@(Model != null ? Model.Link : "")">
+                                </div>
+                                @if (Model.Guid != Guid.Empty && !string.IsNullOrWhiteSpace(Model.Link))
+                                {
+                                    <div class="col-lg-12">
+                                        <label for="Title" class="form-label">User Post</label>
+                                        @Html.Partial("~/Views/Post/_postEmbed.cshtml", socialEmbedModelLink)
+                                    </div>
+                                }
+                                break;
+                            case PostType.Reply:
+                                if (!string.IsNullOrWhiteSpace(Model.Attachment))
+                                {
+                                    <div class="col-lg-12">
+                                        <label for="Title" class="form-label">Screenshot</label>
+                                        <img class="attachment" alt="Screenshoot" src="~/Media/@Model.Attachment" />
+                                    </div>
+                                }
+                                break;
+                        }
+                    }
+                    <!--end col-->
+                    <div class="mt-4">
+                        <div class="hstack gap-2 justify-content-end">
+                            <button type="button" class="btn btn-light"
+                                    data-bs-dismiss="modal">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                    <!--end col-->
+                </div>
+                <!--end row-->
+            </div>
+        </div>
+    </div>
+</div>
+<!--end add board modal-->
+
+<script>
+    initModalSelect2();
+</script>

@@ -1,0 +1,102 @@
+﻿@using DigitalDefender.Frontend.Helpers
+@inject ISessionHelper _sessionHelper;
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- For IE -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Spreading the truth about Palestine">
+    <meta name="keywords" content="Palestine, truth">
+    <meta name="author" content="Digital Defender">
+    <!-- For Resposive Device -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewData["Title"] - Digital Defender</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="67x67" href="~/images/fav-icon/fav.ico" />
+
+    <!-- Main style sheet -->
+    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
+    <link rel="stylesheet" asp-append-version="true" href="~/css/site.min.css" />
+    <!-- responsive style sheet -->
+    <link href="~/css/responsive.min.css" asp-append-version="true" rel="stylesheet" />
+    <!-- Color Css -->
+    <link href="~/css/color.min.css" asp-append-version="true" rel="stylesheet" />
+    <link href="~/css/all.min.css" rel="stylesheet" />
+    <link href="~/css/jquery.toast.min.css" rel="stylesheet" />
+    <link href="~/css/app.min.css" asp-append-version="true" rel="stylesheet" type="text/css" />
+    <link href="~/css/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <div class="main-page-wrapper home-page-one">
+
+        @if (_sessionHelper.IsLoggedIn)
+        {
+            <header class="main-header">
+                <div class="navbar">
+                    <div class="main-title">
+                        <span class="theme-secondary">D</span><span class="theme-primary">i</span>g<span class="theme-primary">i</span>tal <span class="theme-secondary">D</span><span class="theme-primary">e</span>f<span class="theme-primary">e</span>nd<span class="theme-primary">e</span><span class="theme-secondary">r</span>
+                    </div>
+                    <div class="main-description">
+                        Advocate for Palestine, One Click at a Time.
+                    </div>
+                    <div class="logout">
+                        <a href="@Url.Action("Logout", "Explore")">@_sessionHelper.User.GetName() <i class="fas fa-sign-out-alt icon"></i></a>
+                    </div><!-- /.navbar-collapse -->
+                </div>
+            </header> <!-- /.theme-main-header -->
+        }
+
+        @RenderBody()
+
+        <footer id="footer" class="theme-footer style-two">
+            <div class="footer-container">
+                <div class="container">
+                    <div class="footer-main-content">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-10 footer-logo">
+                                <div class="logo">
+                                    <div id="theme-footer-title">
+                                        STAY <span class="theme-primary">UPDATED</span><br><span class="theme-primary">SHARE</span> FEEDBACK
+                                    </div>
+                                </div>
+                                <p>&copy; 2024 All rights reserved</p>
+                            </div> <!-- /.col- -->
+                        </div> <!-- /.row -->
+                    </div> <!-- /.footer-main-content -->
+                </div> <!-- /.container -->
+            </div>
+        </footer>
+
+    </div> <!-- /.html-top-content -->
+    <!-- Js File_________________________________ -->
+    <!-- j Query -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="~/lib/bootstrap/bootstrap.min.js"></script>
+
+    <!-- Vendor js _________ -->
+    <!-- WOW js -->
+    <script src="~/lib/wow/wow.min.js"></script>
+    <!-- Fancybox -->
+    <script src="~/lib/fancybox/dist/jquery.fancybox.min.js"></script>
+    <!-- owl.carousel -->
+    <script src="~/lib/owl-carousel/owl.carousel.min.js"></script>
+    <!-- Multi carousel -->
+    <script src="~/lib/multislider/multislider.min.js"></script>
+    <script src="~/js/fp.min.js"></script>
+    <script src="~/js/jquery.toast.min.js"></script>
+    <script src="~/js/sweetalert2.all.min.js"></script>
+    <script src="~/js/all.js"></script>
+    <script src="~/js/app.js"></script>
+    <script src="~/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    </div> <!-- /.main-page-wrapper -->
+</body>
+</html>

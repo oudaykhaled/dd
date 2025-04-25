@@ -1,0 +1,191 @@
+﻿@using DigitalDefender.Frontend.Helpers
+@{
+    ViewBag.Title = "User Management";
+    ViewBag.pTitle = "User Management";
+    ViewBag.pageTitle = "User";
+    Layout = "~/Views/Shared/_CMSLayout.cshtml";
+}
+
+@inject ISessionHelper _sessionHelper;
+
+<div class="card">
+    <div class="card-header">
+        <div class="row g-2">
+            <div class="col-lg-3 col-auto">
+                <h4 class="mb-0 mt-2">Available Users</h4>
+            </div>
+            <div class="col-auto ms-sm-auto">
+                <div class="avatar-group">
+                    <a class="btn btn-soft-info w-100" href="@Url.Action("AddOrEdit","User")">
+                        Add User
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <table id="dTable" class="table table-bordered dt-responsive nowrap table-striped align-middle" style="width:100%">
+            <thead>
+                <tr>
+                    <th>FullName</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Is Active</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+
+@section scripts{
+    <script>
+        var Popup, dataTable;
+
+        $(document).ready(function () {
+
+            dataTable = $("#dTable").DataTable({
+                "ajax": {
+                    "url": "@Url.Action("GetData", "User")",
+                    "type": "GET",
+                    "datatype": "json"
+                },
+                "aaSorting": [],
+                "columns": [
+                    {
+                        "data": "firstName",
+                        "render": function (data, type, row) {
+                            var fullname=data+ " " + row.lastName;
+                            return fullname;
+                        }
+                    },
+                    {
+                        "data": "email",
+                        "render": function (data) {
+                            return data;
+                        }
+                    },
+                    {
+                        "data": "role",
+                        "render": function (data) {
+                            return data;
+                        }
+                    },
+                    {
+                        "data": "isActive",
+                        "render": function (data) {
+                            return data ? "Is active" : "Is not active";
+                        }
+                    },
+                    {
+                        "data": "guid",
+                        "render": function (data, type, row) {
+                            var deleteText = "";
+                            var isActive = "";
+
+                            @{
+                                if (_sessionHelper.IsSuperAdmin)
+                                {
+                                    <text>
+                                    if (data != '@_sessionHelper.User.Guid')
+                                        deleteText += "<li><a href=\"#!\" class=\"dropdown-item remove-item-btn\" onclick=Delete('" + data + "')><i class=\"ri-delete-bin-fill align-bottom me-2 text-muted\"></i> Delete</a></li>";
+                                    </text>
+                                }
+                            }
+
+                            if (row.isActive) {
+                                isActive += "<li><a class=\"dropdown-item edit-item-btn\" href=\"#\" onclick=\"getActivateDeactivateModal('" + data + "', false)\" data-id=\"" + data + "\"><i class=\" ri-toggle-fill align-bottom me-2 text-muted\"></i> Deactivate</a></li>";
+                            }
+                            else {
+                                isActive += "<li><a class=\"dropdown-item edit-item-btn\" href=\"#\" onclick=\"getActivateDeactivateModal('" + data + "', true)\" data-id=\"" + data + "\"><i class=\" ri-toggle-line align-bottom me-2 text-muted\"></i> Activate</a></li>";
+                            }
+
+                            return "<div class=\"dropdown d-inline-block\">"
+                                +"<button class=\"btn btn-soft-secondary btn-sm dropdown\" type=\"button\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\"><i class=\"ri-more-fill align-middle\"></i></button>"
+                                +"<ul class=\"dropdown-menu dropdown-menu-end\">"
+                                    +"<li><a href=\"@Url.Action("ResetPassword", "User")" + "?guid=" + data + "\" class=\"dropdown-item\" ><i class=\"ri-lock-fill align-bottom me-2 text-muted\"></i> Reset Password</a></li>"
+                                    +"<li><a class=\"dropdown-item edit-item-btn\" href=\"@Url.Action("AddOrEdit", "User")" + "?guid=" + data + "\"><i class=\"ri-pencil-fill align-bottom me-2 text-muted\"></i> Edit</a></li>"
+                                + deleteText
+                                + isActive
+                                +"</ul></div>";
+                        },
+                        "orderable": false,
+                        "searchable": false,
+                        "width": "150px"
+                    }
+                ],
+                "language": {
+                    "emptyTable": "No data found.",
+                },
+                "drawCallback": function (settings) {
+                    $('[data-bs-toggle="tooltip"]').tooltip();
+                },
+                "bLengthChange": false,
+                responsive: true
+            });
+        });
+
+
+        function Delete(id) {
+            if (SimpleGeneralConfirm('Are you sure to delete this?', function () {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("Delete", "User")' + '?guid=' + id,
+                    success: function (data) {
+                        if (data.success) {
+                            dataTable.ajax.reload();
+                            GenerateAlert(data.message, "success");
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }));
+        }
+
+        function getActivateDeactivateModal(id, activate) {
+            var message = 'deactivate';
+            if (activate)
+                message = 'activate';
+
+            if (SimpleGeneralConfirm('Are you sure to ' + message + ' this?', function () {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("ActivateDeactivate", "User")',
+                    data: {
+                        id: id
+                    },
+                    success: function (data) {
+                        if (data.success) {
+                            dataTable.ajax.reload();
+                            GenerateAlert(data.message, "success");
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }));
+        }
+    </script>
+}

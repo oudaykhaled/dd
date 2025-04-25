@@ -1,0 +1,37 @@
+version: '3.0'
+
+services:
+  dd-frontend:
+    image: digital-defender/frontend:latest
+    container_name: dd-frontend  
+    build: 
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - 5500:8080
+      - 5501:8081
+    depends_on:
+      - dd-mongodb
+    environment:
+        - ConnectionStrings__DigitalDefenderDBContext=mongodb://root:admin@dd-mongodb:27017/digitaldefender?authSource=admin&authMechanism=SCRAM-SHA-256
+    networks:
+      - shared_network
+            
+  dd-mongodb:
+    image: mongo:7.0-jammy
+    container_name: dd-mongodb   
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - 27020:27017    
+    volumes:
+      - mongo7_data_7.0-jammy:/data/db
+    networks:
+      - shared_network
+
+volumes:
+  mongo7_data_7.0-jammy:    
+networks:
+    shared_network:
+        name: shared_network

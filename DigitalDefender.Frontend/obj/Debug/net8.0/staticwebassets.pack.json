@@ -1,0 +1,1041 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\DigitalDefender.Frontend.bundle.scp.css",
+      "PackagePath": "staticwebassets\\DigitalDefender.Frontend.ewgnahcd6v.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Image\\2024\\4\\19\\3cd35d46-5904-4443-bd74-f876c792cf5b.jpg",
+      "PackagePath": "staticwebassets\\Storage\\Image\\2024\\4\\19\\3cd35d46-5904-4443-bd74-f876c792cf5b.jpg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Image\\2024\\4\\19\\b0bd9ff5-dec5-4041-836e-801296a92b07.jpg",
+      "PackagePath": "staticwebassets\\Storage\\Image\\2024\\4\\19\\b0bd9ff5-dec5-4041-836e-801296a92b07.jpg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Image\\2024\\4\\19\\d5d849dd-d372-4827-85c3-6efc368c356f.png",
+      "PackagePath": "staticwebassets\\Storage\\Image\\2024\\4\\19\\d5d849dd-d372-4827-85c3-6efc368c356f.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Image\\2024\\4\\20\\589ff763-112e-4db8-9545-9d1256bb1e7e.jpg",
+      "PackagePath": "staticwebassets\\Storage\\Image\\2024\\4\\20\\589ff763-112e-4db8-9545-9d1256bb1e7e.jpg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Video\\2024\\4\\18\\11cfc5b3-8b6a-4561-92a8-07ad1faf3f09.mp4",
+      "PackagePath": "staticwebassets\\Storage\\Video\\2024\\4\\18\\11cfc5b3-8b6a-4561-92a8-07ad1faf3f09.mp4"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Video\\2024\\5\\1\\99d4ccca-0b24-44aa-aac9-27aee8941c2c.mp4",
+      "PackagePath": "staticwebassets\\Storage\\Video\\2024\\5\\1\\99d4ccca-0b24-44aa-aac9-27aee8941c2c.mp4"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Video\\2024\\5\\1\\cb44b328-66e0-4ef5-8159-429f61b4d665.mp4",
+      "PackagePath": "staticwebassets\\Storage\\Video\\2024\\5\\1\\cb44b328-66e0-4ef5-8159-429f61b4d665.mp4"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Video\\2024\\5\\1\\ea1a0eed-8a33-4891-aab9-55ecb1215e2b.mp4",
+      "PackagePath": "staticwebassets\\Storage\\Video\\2024\\5\\1\\ea1a0eed-8a33-4891-aab9-55ecb1215e2b.mp4"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\Storage\\Video\\2024\\5\\1\\f599992d-3413-41f0-bb6f-5ccc9dd4d9fc.mp4",
+      "PackagePath": "staticwebassets\\Storage\\Video\\2024\\5\\1\\f599992d-3413-41f0-bb6f-5ccc9dd4d9fc.mp4"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\all.min.css",
+      "PackagePath": "staticwebassets\\css\\all.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\app.min.css",
+      "PackagePath": "staticwebassets\\css\\app.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\bootstrap-glyphicons.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-glyphicons.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\bootstrap-glyphicons.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap-glyphicons.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\color.css",
+      "PackagePath": "staticwebassets\\css\\color.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\color.min.css",
+      "PackagePath": "staticwebassets\\css\\color.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\custom.css",
+      "PackagePath": "staticwebassets\\css\\custom.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\custom.min.css",
+      "PackagePath": "staticwebassets\\css\\custom.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\custom.min.css.map",
+      "PackagePath": "staticwebassets\\css\\custom.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\glyphicon.css",
+      "PackagePath": "staticwebassets\\css\\glyphicon.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\glyphicon.min.css",
+      "PackagePath": "staticwebassets\\css\\glyphicon.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\icons.css",
+      "PackagePath": "staticwebassets\\css\\icons.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\icons.min.css",
+      "PackagePath": "staticwebassets\\css\\icons.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\responsive.css",
+      "PackagePath": "staticwebassets\\css\\responsive.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\responsive.min.css",
+      "PackagePath": "staticwebassets\\css\\responsive.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\site.min.css",
+      "PackagePath": "staticwebassets\\css\\site.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\css\\sweetalert2.min.css",
+      "PackagePath": "staticwebassets\\css\\sweetalert2.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\boxicons.eot",
+      "PackagePath": "staticwebassets\\fonts\\boxicons.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\boxicons.svg",
+      "PackagePath": "staticwebassets\\fonts\\boxicons.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\boxicons.ttf",
+      "PackagePath": "staticwebassets\\fonts\\boxicons.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\boxicons.woff",
+      "PackagePath": "staticwebassets\\fonts\\boxicons.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\boxicons.woff2",
+      "PackagePath": "staticwebassets\\fonts\\boxicons.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\HELP-US-OUT.txt",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\HELP-US-OUT.txt"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\css\\font-awesome.css",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\css\\font-awesome.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\css\\font-awesome.min.css",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\css\\font-awesome.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\fonts\\FontAwesome.otf",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\fonts\\FontAwesome.otf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\fonts\\fontawesome-webfont.eot",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\fonts\\fontawesome-webfont.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\fonts\\fontawesome-webfont.svg",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\fonts\\fontawesome-webfont.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\fonts\\fontawesome-webfont.ttf",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\fonts\\fontawesome-webfont.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\fonts\\fontawesome-webfont.woff",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\fonts\\fontawesome-webfont.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\fonts\\fontawesome-webfont.woff2",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\fonts\\fontawesome-webfont.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\animated.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\animated.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\bordered-pulled.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\bordered-pulled.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\core.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\core.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\fixed-width.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\fixed-width.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\font-awesome.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\font-awesome.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\icons.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\icons.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\larger.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\larger.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\list.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\list.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\mixins.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\mixins.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\path.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\path.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\rotated-flipped.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\rotated-flipped.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\screen-reader.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\screen-reader.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\stacked.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\stacked.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\less\\variables.less",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\less\\variables.less"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_animated.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_animated.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_bordered-pulled.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_bordered-pulled.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_core.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_core.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_fixed-width.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_fixed-width.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_icons.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_icons.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_larger.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_larger.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_list.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_list.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_mixins.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_mixins.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_path.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_path.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_rotated-flipped.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_rotated-flipped.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_screen-reader.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_screen-reader.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_stacked.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_stacked.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\_variables.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\_variables.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\font-awesome\\scss\\font-awesome.scss",
+      "PackagePath": "staticwebassets\\fonts\\font-awesome\\scss\\font-awesome.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\glyphicons-halflings-regular.eot",
+      "PackagePath": "staticwebassets\\fonts\\glyphicons-halflings-regular.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\glyphicons-halflings-regular.svg",
+      "PackagePath": "staticwebassets\\fonts\\glyphicons-halflings-regular.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\glyphicons-halflings-regular.ttf",
+      "PackagePath": "staticwebassets\\fonts\\glyphicons-halflings-regular.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\glyphicons-halflings-regular.woff",
+      "PackagePath": "staticwebassets\\fonts\\glyphicons-halflings-regular.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-bold.ttf",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-bold.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-bold.woff",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-bold.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-bold.woff2",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-bold.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-light.eot",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-light.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-light.woff",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-light.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-light.woff2",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-light.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-medium.eot",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-medium.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-medium.woff",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-medium.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-medium.woff2",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-medium.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-regular.eot",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-regular.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-regular.woff",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-regular.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-regular.woff2",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-regular.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-semibold.eot",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-semibold.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-semibold.woff",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-semibold.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\hkgrotesk-semibold.woff2",
+      "PackagePath": "staticwebassets\\fonts\\hkgrotesk-semibold.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\backup.txt",
+      "PackagePath": "staticwebassets\\fonts\\icon\\backup.txt"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\font\\Flaticon.eot",
+      "PackagePath": "staticwebassets\\fonts\\icon\\font\\Flaticon.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\font\\Flaticon.svg",
+      "PackagePath": "staticwebassets\\fonts\\icon\\font\\Flaticon.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\font\\Flaticon.ttf",
+      "PackagePath": "staticwebassets\\fonts\\icon\\font\\Flaticon.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\font\\Flaticon.woff",
+      "PackagePath": "staticwebassets\\fonts\\icon\\font\\Flaticon.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\font\\_flaticon.scss",
+      "PackagePath": "staticwebassets\\fonts\\icon\\font\\_flaticon.scss"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\font\\flaticon.css",
+      "PackagePath": "staticwebassets\\fonts\\icon\\font\\flaticon.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\font\\flaticon.html",
+      "PackagePath": "staticwebassets\\fonts\\icon\\font\\flaticon.html"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\icon\\license\\license.html",
+      "PackagePath": "staticwebassets\\fonts\\icon\\license\\license.html"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-brands-400.eot",
+      "PackagePath": "staticwebassets\\fonts\\la-brands-400.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-brands-400.svg",
+      "PackagePath": "staticwebassets\\fonts\\la-brands-400.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-brands-400.ttf",
+      "PackagePath": "staticwebassets\\fonts\\la-brands-400.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-brands-400.woff",
+      "PackagePath": "staticwebassets\\fonts\\la-brands-400.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-brands-400.woff2",
+      "PackagePath": "staticwebassets\\fonts\\la-brands-400.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-regular-400.eot",
+      "PackagePath": "staticwebassets\\fonts\\la-regular-400.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-regular-400.svg",
+      "PackagePath": "staticwebassets\\fonts\\la-regular-400.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-regular-400.ttf",
+      "PackagePath": "staticwebassets\\fonts\\la-regular-400.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-regular-400.woff",
+      "PackagePath": "staticwebassets\\fonts\\la-regular-400.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-regular-400.woff2",
+      "PackagePath": "staticwebassets\\fonts\\la-regular-400.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-solid-900.eot",
+      "PackagePath": "staticwebassets\\fonts\\la-solid-900.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-solid-900.svg",
+      "PackagePath": "staticwebassets\\fonts\\la-solid-900.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-solid-900.ttf",
+      "PackagePath": "staticwebassets\\fonts\\la-solid-900.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-solid-900.woff",
+      "PackagePath": "staticwebassets\\fonts\\la-solid-900.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\la-solid-900.woff2",
+      "PackagePath": "staticwebassets\\fonts\\la-solid-900.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\materialdesignicons-webfont.eot",
+      "PackagePath": "staticwebassets\\fonts\\materialdesignicons-webfont.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\materialdesignicons-webfont.ttf",
+      "PackagePath": "staticwebassets\\fonts\\materialdesignicons-webfont.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\materialdesignicons-webfont.woff",
+      "PackagePath": "staticwebassets\\fonts\\materialdesignicons-webfont.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\materialdesignicons-webfont.woff2",
+      "PackagePath": "staticwebassets\\fonts\\materialdesignicons-webfont.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\remixicon.eot",
+      "PackagePath": "staticwebassets\\fonts\\remixicon.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\remixicon.svg",
+      "PackagePath": "staticwebassets\\fonts\\remixicon.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\remixicon.symbol.svg",
+      "PackagePath": "staticwebassets\\fonts\\remixicon.symbol.svg"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\remixicon.ttf",
+      "PackagePath": "staticwebassets\\fonts\\remixicon.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\remixicon.woff",
+      "PackagePath": "staticwebassets\\fonts\\remixicon.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\remixicon.woff2",
+      "PackagePath": "staticwebassets\\fonts\\remixicon.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\summernote.eot",
+      "PackagePath": "staticwebassets\\fonts\\summernote.eot"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\summernote.ttf",
+      "PackagePath": "staticwebassets\\fonts\\summernote.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\fonts\\summernote.woff",
+      "PackagePath": "staticwebassets\\fonts\\summernote.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\engage.png",
+      "PackagePath": "staticwebassets\\images\\engage.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\fav-icon\\fav.ico",
+      "PackagePath": "staticwebassets\\images\\fav-icon\\fav.ico"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\home\\main-banner-mobile.png",
+      "PackagePath": "staticwebassets\\images\\home\\main-banner-mobile.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\home\\main-banner.png",
+      "PackagePath": "staticwebassets\\images\\home\\main-banner.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\howitworks-mobile.png",
+      "PackagePath": "staticwebassets\\images\\howitworks-mobile.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\howitworks.png",
+      "PackagePath": "staticwebassets\\images\\howitworks.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\impact.png",
+      "PackagePath": "staticwebassets\\images\\impact.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\report.png",
+      "PackagePath": "staticwebassets\\images\\report.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\images\\view.png",
+      "PackagePath": "staticwebassets\\images\\view.png"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\all.js",
+      "PackagePath": "staticwebassets\\js\\all.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\app.js",
+      "PackagePath": "staticwebassets\\js\\app.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\choices.min.js",
+      "PackagePath": "staticwebassets\\js\\choices.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\feather.min.js",
+      "PackagePath": "staticwebassets\\js\\feather.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\flatpickr.min.js",
+      "PackagePath": "staticwebassets\\js\\flatpickr.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\fp.min.js",
+      "PackagePath": "staticwebassets\\js\\fp.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\js\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\layout.js",
+      "PackagePath": "staticwebassets\\js\\layout.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\lord-icon-2.1.0.js",
+      "PackagePath": "staticwebassets\\js\\lord-icon-2.1.0.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\moment.js",
+      "PackagePath": "staticwebassets\\js\\moment.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\password-addon.init.js",
+      "PackagePath": "staticwebassets\\js\\password-addon.init.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\prism.js",
+      "PackagePath": "staticwebassets\\js\\prism.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\simplebar.min.js",
+      "PackagePath": "staticwebassets\\js\\simplebar.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\site.min.js",
+      "PackagePath": "staticwebassets\\js\\site.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\sweetalert2.all.min.js",
+      "PackagePath": "staticwebassets\\js\\sweetalert2.all.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\js\\waves.min.js",
+      "PackagePath": "staticwebassets\\js\\waves.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\.gitignore",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\.gitignore"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\README.md",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\README.md"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\bower.json",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\bower.json"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\dist\\jquery.fancybox.css",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\dist\\jquery.fancybox.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\dist\\jquery.fancybox.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\dist\\jquery.fancybox.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\dist\\jquery.fancybox.min.css",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\dist\\jquery.fancybox.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\dist\\jquery.fancybox.min.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\dist\\jquery.fancybox.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\docs\\index.html",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\docs\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\gulpfile.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\gulpfile.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\package.json",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\package.json"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\css\\core.css",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\css\\core.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\css\\fullscreen.css",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\css\\fullscreen.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\css\\slideshow.css",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\css\\slideshow.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\css\\thumbs.css",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\css\\thumbs.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\js\\core.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\js\\core.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\js\\fullscreen.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\js\\fullscreen.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\js\\guestures.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\js\\guestures.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\js\\hash.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\js\\hash.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\js\\media.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\js\\media.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\js\\slideshow.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\js\\slideshow.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\fancybox\\src\\js\\thumbs.js",
+      "PackagePath": "staticwebassets\\lib\\fancybox\\src\\js\\thumbs.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\multislider\\custom.css",
+      "PackagePath": "staticwebassets\\lib\\multislider\\custom.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\multislider\\multislider.min.js",
+      "PackagePath": "staticwebassets\\lib\\multislider\\multislider.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\owl-carousel\\owl.carousel.css",
+      "PackagePath": "staticwebassets\\lib\\owl-carousel\\owl.carousel.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\owl-carousel\\owl.carousel.min.js",
+      "PackagePath": "staticwebassets\\lib\\owl-carousel\\owl.carousel.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\owl-carousel\\owl.theme.css",
+      "PackagePath": "staticwebassets\\lib\\owl-carousel\\owl.theme.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\sanzzy-map\\snazzy-info-window.css",
+      "PackagePath": "staticwebassets\\lib\\sanzzy-map\\snazzy-info-window.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\sanzzy-map\\snazzy-info-window.min.css",
+      "PackagePath": "staticwebassets\\lib\\sanzzy-map\\snazzy-info-window.min.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\sanzzy-map\\snazzy-info-window.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\sanzzy-map\\snazzy-info-window.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\wow\\css\\libs\\animate.css",
+      "PackagePath": "staticwebassets\\lib\\wow\\css\\libs\\animate.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\wow\\css\\site.css",
+      "PackagePath": "staticwebassets\\lib\\wow\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\lib\\wow\\wow.min.js",
+      "PackagePath": "staticwebassets\\lib\\wow\\wow.min.js"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\webfonts\\fa-brands-400.ttf",
+      "PackagePath": "staticwebassets\\webfonts\\fa-brands-400.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\webfonts\\fa-brands-400.woff",
+      "PackagePath": "staticwebassets\\webfonts\\fa-brands-400.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\webfonts\\fa-brands-400.woff2",
+      "PackagePath": "staticwebassets\\webfonts\\fa-brands-400.woff2"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\webfonts\\fa-solid-900.ttf",
+      "PackagePath": "staticwebassets\\webfonts\\fa-solid-900.ttf"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\webfonts\\fa-solid-900.woff",
+      "PackagePath": "staticwebassets\\webfonts\\fa-solid-900.woff"
+    },
+    {
+      "Id": "C:\\Users\\RandyAmmar\\Downloads\\dd-main\\DigitalDefender.Frontend\\wwwroot\\webfonts\\fa-solid-900.woff2",
+      "PackagePath": "staticwebassets\\webfonts\\fa-solid-900.woff2"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.DigitalDefender.Frontend.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.DigitalDefender.Frontend.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.DigitalDefender.Frontend.props",
+      "PackagePath": "build\\DigitalDefender.Frontend.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.DigitalDefender.Frontend.props",
+      "PackagePath": "buildMultiTargeting\\DigitalDefender.Frontend.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.DigitalDefender.Frontend.props",
+      "PackagePath": "buildTransitive\\DigitalDefender.Frontend.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

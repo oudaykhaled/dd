@@ -1,0 +1,215 @@
+﻿@inject ISessionHelper _sessionHelper;
+@using DigitalDefender.Domain.Models.Response
+@using DigitalDefender.Frontend.Helpers;
+@using DigitalDefender.Infrastructure.Models
+
+@{
+    ViewBag.Title = "Activity List";
+    ViewBag.pTitle = "Activity List";
+    ViewBag.pageTitle = "Activities";
+    Layout = "~/Views/Shared/_CMSLayout.cshtml";
+
+    List<PostTypeResponse> postTypes = ViewBag.Types != null ? (List<PostTypeResponse>)ViewBag.Types : new List<PostTypeResponse>();
+    List<SocialTypeResponse> socialTypes = ViewBag.SocialTypes != null ? (List<SocialTypeResponse>)ViewBag.SocialTypes : new List<SocialTypeResponse>();
+}
+
+@section styles {
+}
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card" id="tasksList">
+            <div class="card-header border-0">
+                <div class="d-flex align-items-center">
+                    <h5 class="card-title mb-0 flex-grow-1">All Activities</h5>
+                </div>
+                <hr />
+                <div class="row mt-2">
+                    <div class="col-md-3 mt-2">
+                        <label for="type" class="form-label">Filter Type</label>
+                        <select class="form-control js-select2" id="type">
+                            <!option value="" selected>All</!option>
+                            @foreach (var postType in postTypes)
+                            {
+                                <!option value="@postType.Id">@postType.Name</!option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mt-2">
+                        <label for="socialType" class="form-label">Filter Social Type</label>
+                        <select class="form-control js-select2" id="socialType">
+                            <!option value="" selected>All</!option>
+                            @foreach (var socialType in socialTypes)
+                            {
+                                <!option value="@socialType.Id">@socialType.Name</!option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table id="dTable" class="table table-bordered dt-responsive nowrap table-striped align-middle" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Link</th>
+                            <th>Type</th>
+                            <th>Social Type</th>
+                            <th>Created On</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div><!--end card-body-->
+        </div><!--end card-->
+    </div><!--end col-->
+</div><!--end row-->
+@section modals {
+    <div id="activityModalContainer">
+    </div>
+}
+@section scripts {
+
+    <script>
+        var Popup, dataTable;
+
+        function buildFilterData() {
+            var obj = {
+                "type": $("#type").val() != "" ? $("#type").val() : null,
+                "socialType": $("#socialType").val() != "" ? $("#socialType").val() : null,
+                "isActive": $("#isActive").val() != "" ? $("#isActive").val() : null,
+                "statusID": @((int)PostStatus.APPROVED)
+             };
+            return obj;
+        }
+
+        $('#type, #socialType, #isActive').on('change', function (e) {
+            ApplyFilters();
+        });
+
+        function ApplyFilters() {
+            $('#dTable').DataTable().destroy();
+            dataTable = $("#dTable").DataTable({
+                "searching": false,
+                "processing": true,
+                "serverSide": true,
+                "ajax": {
+                    "url": "@Url.Action("GetData", "Activity")",
+                    "type": "POST",
+                    "datatype": "json",
+                    "data": buildFilterData(),
+                },
+                "aaSorting": [],
+                "columns": [
+                    {
+                        "data": "postLink",
+                        "render": function (data, type, row) {
+                            return data;
+                        },
+                        "orderable": false,
+                    },
+                    {
+                        "data": "type",
+                        "render": function (data, type, row) {
+                            return data;
+                        },
+                        "orderable": false,
+                    },
+                    {
+                        "data": "socialType",
+                        "render": function (data) {
+                            return data;
+                        },
+                        "orderable": false,
+                    },
+                    {
+                        "data": "createdOn",
+                        "render": function (data) {
+                            return '<span class="text-muted"><i class="ri-time-line align-bottom me-1"></i>' + moment(data).format("DD MMM, YYYY"); + '</span>';
+                        },
+                    },
+                    {
+                        "data": "guid",
+                        "render": function (data, type, row) {
+                            var temp = "<div class=\"dropdown d-inline-block\">";
+                            temp += "<button class=\"btn btn-soft-secondary btn-sm dropdown\" type=\"button\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\"><i class=\"ri-more-fill align-middle\"></i></button>";
+                            temp += "<ul class=\"dropdown-menu dropdown-menu-end\">";
+                            temp += "<li><a class=\"dropdown-item edit-item-btn\" href=\"#\" onclick=\"getActivityModal('" + data + "', true)\" data-id=\"" + data + "\"><i class=\" ri-eye-fill align-bottom me-2 text-muted\"></i> View</a></li>";
+                            temp += "<li><a href=\"#!\" class=\"dropdown-item remove-item-btn\" onclick=\"Delete('" + data + "')\"><i class=\"ri-delete-bin-fill align-bottom me-2 text-muted\"></i> Delete</a></li>";
+                            temp += "</ul></div>";
+
+                            return temp;
+                        },
+                        "orderable": false,
+                        "searchable": false,
+                        "width": "150px"
+                    }
+                ],
+                "language": {
+                    "search": "",
+                    "emptyTable": "No data found.",
+                    "processing": ""
+                },
+                "bLengthChange": false,
+                responsive: true
+            });
+        }
+
+        $(document).ready(function () {
+            ApplyFilters();
+        });
+
+        function Delete(id) {
+            if (SimpleGeneralConfirm('Are you sure to delete this?', function () {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("Delete", "Activity")' + '?id=' + id,
+                    success: function (data) {
+                        if (data.success) {
+                            dataTable.ajax.reload();
+                            GenerateAlert(data.message, "success");
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }));
+        }
+
+        function getActivityModal(id = null) {
+
+            var url = '@Url.Action("GetActivity", "Activity")';
+
+            if (id != null) {
+                url += '?id=' + id;
+            }
+
+            $.ajax({
+                type: "GET",
+                url: url,
+                success: function (data) {
+                    $("#activityModalContainer").html(data);
+                    $("#viewActivityModal").modal("show");
+                },
+                beforeSend: function () {
+                    ShowLoading();
+                },
+                error: function (xhr) {
+                    GenerateAlert("Error occurred. Please try again", "error");
+                },
+                complete: function () {
+                    HideLoading();
+                }
+            });
+        }
+    </script>
+}

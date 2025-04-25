@@ -1,0 +1,12 @@
+﻿@using DigitalDefender.Frontend.Helpers
+@inject ISessionHelper _sessionHelper;
+@{
+    ViewBag.Title = "Home";
+    ViewBag.pTitle = "Welcome";
+    ViewBag.pageTitle = "Home";
+    Layout = "~/Views/Shared/_CMSLayout.cshtml";
+}
+
+<div>
+    <h3>Welcome @_sessionHelper.User.FirstName @_sessionHelper.User.LastName!</h3>
+</div>

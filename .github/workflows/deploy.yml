@@ -1,0 +1,165 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:  # Enable manual trigger
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v2
+
+      - name: Set up .NET 8.0
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build and publish .NET app
+        run: |
+          dotnet publish DigitalDefender.Frontend/DigitalDefender.Frontend.csproj -c Release -o ./publish
+
+      - name: Create deployment package
+        run: |
+          # Create application tarball
+          cd publish
+          tar -czf ../app.tar.gz .
+          cd ..
+      
+      - name: Setup SSH key
+        run: |
+          # Show current directory
+          pwd
+          # Create SSH key file in workspace
+          echo "${{ secrets.EC2_PRIVATE_KEY_BASE64 }}" | base64 -d > ec2_key.pem
+          chmod 600 ec2_key.pem
+          ls -la ec2_key.pem
+          # Display beginning of key (first line only, for debugging)
+          echo "First line of key:"
+          head -1 ec2_key.pem
+          
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@master
+        with:
+          host: ec2-13-49-224-83.eu-north-1.compute.amazonaws.com
+          username: ec2-user
+          key_path: ec2_key.pem
+          port: 22
+          script: |
+            # Add set -e to stop on errors (replacement for script_stop)
+            set -e
+            
+            # Install Docker if not installed
+            if ! command -v docker &> /dev/null; then
+              echo "Installing Docker..."
+              sudo yum update -y
+              sudo yum install -y docker
+              sudo systemctl enable docker
+              sudo systemctl start docker
+              sudo usermod -aG docker ec2-user
+            fi
+            
+            # Stop and remove any existing container
+            sudo docker stop digitaldefender-container || true
+            sudo docker rm digitaldefender-container || true
+
+      # Use a different approach for SCP
+      - name: Copy with ssh-keyscan
+        run: |
+          # Create .ssh directory first
+          mkdir -p ~/.ssh
+          # Accept host key first
+          ssh-keyscan -H ec2-13-49-224-83.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts
+          # Use scp directly
+          scp -i ec2_key.pem app.tar.gz ec2-user@ec2-13-49-224-83.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+
+      - name: Run application on server
+        uses: appleboy/ssh-action@master
+        with:
+          host: ec2-13-49-224-83.eu-north-1.compute.amazonaws.com
+          username: ec2-user
+          key_path: ec2_key.pem
+          port: 22
+          script: |
+            # Add set -e to stop on errors (replacement for script_stop)
+            set -e
+            
+            # Install .NET SDK 8.0
+            if ! command -v dotnet &> /dev/null; then
+              echo "Installing .NET SDK..."
+              sudo rpm -Uvh https://packages.microsoft.com/config/centos/7/packages-microsoft-prod.rpm
+              sudo yum install -y dotnet-sdk-8.0
+            fi
+            
+            # Create app directory with proper permissions
+            sudo rm -rf /home/ec2-user/app
+            sudo mkdir -p /home/ec2-user/app
+            sudo chmod 777 /home/ec2-user/app
+            
+            # Extract application with sudo
+            sudo tar -xzf /home/ec2-user/app.tar.gz -C /home/ec2-user/app
+            
+            # Create required directories for media files with proper permissions
+            sudo mkdir -p /home/ec2-user/app/wwwroot/Storage/Video/2024/4/18
+            sudo mkdir -p /home/ec2-user/app/wwwroot/Storage/Video/2024/5/1
+            sudo chmod -R 777 /home/ec2-user/app/wwwroot
+            
+            # Create placeholder video file if missing
+            if [ ! -f /home/ec2-user/app/wwwroot/Storage/Video/2024/4/18/11cfc5b3-8b6a-4561-92a8-07ad1faf3f09.mp4 ]; then
+              sudo dd if=/dev/zero of=/home/ec2-user/app/wwwroot/Storage/Video/2024/4/18/11cfc5b3-8b6a-4561-92a8-07ad1faf3f09.mp4 bs=1024 count=10
+            fi
+            
+            # Set permissions
+            sudo chown -R ec2-user:ec2-user /home/ec2-user/app
+            sudo chmod -R 755 /home/ec2-user/app
+            
+            # Verify dotnet is installed and check if the DLL exists
+            dotnet --info
+            ls -la /home/ec2-user/app/DigitalDefender.Frontend.dll
+            
+            # Start the application as a service
+            cat << 'EOF' | sudo tee /etc/systemd/system/digitaldefender.service
+            [Unit]
+            Description=Digital Defender Application
+            After=network.target
+            
+            [Service]
+            WorkingDirectory=/home/ec2-user/app
+            ExecStart=/usr/bin/dotnet /home/ec2-user/app/DigitalDefender.Frontend.dll
+            Restart=always
+            RestartSec=10
+            SyslogIdentifier=digitaldefender
+            User=ec2-user
+            Environment=ASPNETCORE_ENVIRONMENT=Production
+            Environment=ASPNETCORE_URLS=http://0.0.0.0:5142
+            
+            [Install]
+            WantedBy=multi-user.target
+            EOF
+            
+            # Enable and start service
+            sudo systemctl enable digitaldefender
+            sudo systemctl daemon-reload
+            sudo systemctl restart digitaldefender
+            
+            # Show service status with more details
+            sudo systemctl status digitaldefender --no-pager -l
+            
+            # Check journal logs for the service
+            sudo journalctl -u digitaldefender --no-pager -n 20
+            
+            # Verify the application is listening on port 5142
+            sudo netstat -tulpn | grep 5142 || echo "Port 5142 not found, but continuing anyway"
+            
+            # Forward port 80 to 5142 (if not already configured)
+            sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 5142
+            
+            # Make iptables rule persistent (method depends on Linux distribution)
+            if command -v netfilter-persistent &> /dev/null; then
+              sudo netfilter-persistent save
+            else
+              sudo yum install -y iptables-services
+              sudo service iptables save
+            fi 

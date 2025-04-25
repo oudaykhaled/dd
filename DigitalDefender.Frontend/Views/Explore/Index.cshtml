@@ -1,0 +1,412 @@
+﻿@using DigitalDefender.Infrastructure.Models
+@{
+    ViewData["Title"] = "Explore";
+}
+@section styles {
+    <style>
+        .footer-container {
+            background: rgb(245, 245, 245)
+        }
+
+        .disabled {
+            opacity: 0.5
+        }
+    </style>
+}
+
+<div class="explore-container">
+    <div class="social-container">
+        <div class="rounded-social-buttons disabled">
+            <div class="tab-social">
+                <div class="tab-social-item active" data-social-type="@((int)SocialType.Facebook)">
+                    <a class="social-button facebook" href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="tab-social">
+                <div class="tab-social-item" data-social-type="@((int)SocialType.Instagram)">
+                    <a class="social-button instagram" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="tab-social">
+                <div class="tab-social-item" data-social-type="@((int)SocialType.TikTok)">
+                    <a class="social-button tiktok" href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="tab-social">
+                <div class="tab-social-item" data-social-type="@((int)SocialType.Twitter)">
+                    <a class="social-button twitter" href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </div> <!-- /.container -->
+    <div class="main-container">
+        <div class="row flex">
+            <div class="col-lg-3 col-md-3 col-sm-12 tablet-header">
+                <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                    <div class="panel panel-default">
+                        <div class="panel-heading" role="tab" id="post-heading">
+                            <h4 class="panel-title" onclick="GetSocialEmbed(this)" data-action="@((int)PostType.Post)">
+                                <a data-toggle="collapse" data-parent="#accordion" href="#post-share" aria-expanded="true" aria-controls="post-share">
+                                    <i class="fas fa-share-alt icon"></i> Post & Share
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="post-share" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="post-heading" aria-expanded="true">
+                            <div class="panel-body">Distribute our curated content to your network and groups to educate and inform others.</div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading" role="tab" id="reply-heading">
+                            <h4 class="panel-title" onclick="GetSocialEmbed(this)" data-action="@((int)PostType.Reply)">
+                                <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#quick-reply" aria-expanded="false" aria-controls="quick-reply">
+                                    <i class="fas fa-envelope icon"></i> Quick Reply
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="quick-reply" class="panel-collapse collapse" role="tabpanel" aria-labelledby="reply-heading">
+                            <div class="panel-body">Use our ready-made responses to quickly engage in online discussions about Palestine.</div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading" role="tab" id="report-heading">
+                            <h4 class="panel-title" onclick="GetSocialEmbed(this)" data-action="@((int)PostType.Report)">
+                                <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#report-protect" aria-expanded="false" aria-controls="report-protect">
+                                    <i class="fas fa-exclamation-circle icon"></i> Report & Protect
+                                </a>
+                            </h4>
+
+                        </div>
+                        <div id="report-protect" class="panel-collapse collapse" role="tabpanel" aria-labelledby="report-heading">
+                            <div class="panel-body">Defend the truth by reporting any content that misrepresents or harms Palestine's image.</div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default no-mobile">
+                        <div class="panel-heading" role="tab" id="submit-positive-heading">
+                            <h4 class="panel-title submit-content-tight" onclick="GetPostForm()" data-action="@((int)PostType.Post)">
+                                <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#submit-positive" aria-expanded="false" aria-controls="submit-positive">
+                                    <div class="submit-content-container">
+                                        <div class="submit-content-description">Submit inspiring and positive content about Palestine for our review and potential sharing.</div>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="submit-positive" class="panel-collapse collapse" role="tabpanel" aria-labelledby="submit-positive-heading">
+                            <div class="panel-body"></div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default no-mobile">
+                        <div class="panel-heading" role="tab" id="submit-negative-heading">
+                            <h4 class="panel-title submit-content-tight" onclick="GetPostForm()" data-action="@((int)PostType.Report)">
+                                <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#submit-negative" aria-expanded="false" aria-controls="submit-negative">
+                                    <div class="submit-content-container">
+                                        <div class="submit-content-description">Report any negative or misleading content about Palestine for our evaluation and action.</div>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="submit-negative" class="panel-collapse collapse" role="tabpanel" aria-labelledby="submit-negative-heading">
+                            <div class="panel-body"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8 col-md-8 col-sm-12" id="social-content-container">
+            </div>
+        </div>
+    </div>
+</div> <!-- /.main-home -->
+@section scripts {
+    <script>
+        var replyAttachmentFile;
+
+        $(document).ready(function () {
+            Initialize();
+        });
+
+        function Initialize() {
+            $('.social-step-action.confirm').unbind('click', ConfirmReport);
+            GetSocialEmbed();
+        }
+
+        function InitializeSocialTypes() {
+            $('.rounded-social-buttons.disabled').removeClass('disabled');
+            $('.tab-social-item').unbind('click', UpdateSocialTypeActive);
+            $('.tab-social-item').bind('click', UpdateSocialTypeActive);
+            $('.tab-social-item').unbind('click', GetSocialEmbed);
+            $('.tab-social-item').bind('click', GetSocialEmbed);
+        }
+
+        function DisableSocialTypes() {
+            $('.rounded-social-buttons').addClass('disabled');
+            $('.tab-social-item').unbind('click', UpdateSocialTypeActive);
+            $('.tab-social-item').unbind('click', GetSocialEmbed);
+        }
+
+        function UpdateSocialTypeActive(sender) {
+            $('.tab-social-item.active').removeClass('active');
+            $(this).addClass('active');
+        }
+
+        function InitializeContent() {
+            $("#content-link").on("input", function () {
+
+                if (validateRegex(this)) {
+                    $('#submit-content-action.disabled').removeClass('disabled');
+                    $('#submit-content-action').unbind('click', SendContent);
+                    $('#submit-content-action').bind('click', SendContent);
+                }
+                else {
+                    $('#submit-content-action').unbind('click', SendContent);
+                    $('#submit-content-action').addClass('disabled');
+                }
+            });
+        }
+
+        function InitializeShare() {
+            $("#social-user-link").on("input", function () {
+
+                if (validateRegex(this)) {
+                    $('.social-step-action.confirm').closest('.social-step').removeClass('disabled');
+                    $('#social-share-action').unbind('click', ConfirmPost);
+                    $('#social-share-action').bind('click', ConfirmPost);
+                }
+                else {
+                    $('#social-share-action').unbind('click', ConfirmPost);
+                    $('.social-step-action.confirm').closest('.social-step').addClass('disabled');
+                }
+            });
+        }
+
+        function ResetContentElements() {
+            $("#content-link").val('');
+            $('#submit-content-action').addClass('disabled');
+            $('#submit-content-action').unbind('click', SendContent);
+        }
+
+        function validateRegex(input) {
+            var regexPattern = $('#regex').val();
+            var regex = new RegExp(regexPattern);
+            var value = $(input).val();
+
+            return regex.test(value);
+        }
+
+        function ClearEvents() {
+            $('.tab-social-item').unbind('click', GetSocialEmbed);
+            $('.tab-social-item').unbind('click', GetPostForm);
+        }
+
+        function GetPostForm() {
+            ClearEvents();
+
+            $('.rounded-social-buttons.disabled').removeClass('disabled');
+            var socialType = $('.tab-social-item.active').data('social-type');
+
+            $('.tab-social-item').unbind('click', GetPostForm);
+            $('.tab-social-item').unbind('click', UpdateSocialTypeActive);
+            $('.tab-social-item').bind('click', UpdateSocialTypeActive);
+            $('.tab-social-item').bind('click', GetPostForm);
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetPostForm", "Explore")?socialType=' + socialType,
+                success: function (data) {
+                    $("#social-content-container").html(data);
+                },
+                beforeSend: function () {
+                    //ShowLoading();
+                },
+                error: function (xhr) {
+                    GenerateAlert("Error occurred. Please try again", "error");
+                },
+                complete: function () {
+                    InitializeContent();
+                    //HideLoading();
+                }
+            });
+        }
+
+        function GetSocialEmbed(sender) {
+            ClearEvents();
+
+            var action = $(sender).data('action');
+            if (action === undefined)
+                action = $('#accordion .collapse.in').parent().find('.panel-title').data('action');
+
+            var socialType = $('.tab-social-item.active').data('social-type');
+
+            if (action >= 0)
+                InitializeSocialTypes();
+            else
+                DisableSocialTypes();
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetSocialEmbed", "Explore")?type=' + action + '&socialType=' + socialType,
+                success: function (data) {
+                    $("#social-content-container").html(data);
+                },
+                beforeSend: function () {
+                    //ShowLoading();
+                },
+                error: function (xhr) {
+                    //GenerateAlert("Error occurred. Please try again", "error");
+                },
+                complete: function () {
+                    if (action == 1) {
+                        initializeAttachmentUploader();
+                    }
+                    //HideLoading();
+                }
+            });
+        }
+
+        function SendContent() {
+            var contentLink = $('#content-link').val();
+            var socialType = $('#socialType').val();
+            action = $('#accordion .collapse.in').parent().find('.panel-title').data('action');
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SendContent", "Explore")',
+                data: {
+                    "socialType": socialType,
+                    "link": contentLink,
+                    "type": action
+                },
+                success: function (data) {
+                    if (data.success) {
+                        ResetContentElements();
+
+                        GenerateAlert("Content sent successfully.", "success");
+                    }
+                },
+                beforeSend: function () {
+                    //ShowLoading();
+                },
+                error: function (xhr) {
+                    GenerateAlert("Error occurred. Please try again", "error");
+                },
+                complete: function () {
+                    //HideLoading();
+                }
+            });
+        }
+
+        function SubmitActivity() {
+            var postGuid = $('#PostGuid').val();
+            var socialType = $('.tab-social-item.active').data('social-type');
+            action = $('#accordion .collapse.in').parent().find('.panel-title').data('action');
+            var link = $('#social-user-link').val();
+
+            var form = new FormData();
+            form.append('postGuid', postGuid);
+            form.append('socialType', socialType);
+            form.append('type', action);
+
+            if (link !== undefined)
+                form.append('link', link);
+
+            if (replyAttachmentFile !== undefined) {
+                form.append('file', replyAttachmentFile);
+            }
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SendActivity", "Explore")',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form,
+                success: function (data) {
+                    if (data.success) {
+                    }
+                },
+                beforeSend: function () {
+                    //ShowLoading();
+                },
+                error: function (xhr) {
+                    //GenerateAlert("Error occurred. Please try again", "error");
+                },
+                complete: function () {
+                    replyAttachmentFile = null;
+                    GetSocialEmbed();
+                    //HideLoading();
+                }
+            });
+        }
+
+        function CopyContent() {
+            var content = $('.social-content').data('content');
+            var link = $('#social-link').val();
+            copyToClipboard(content);
+            var win = window.open(link, '_blank');
+            if (win) {
+                win.focus();
+                $('.social-step.disabled').removeClass("disabled");
+                $('.social-step .attachment').prop("disabled", false);
+                $('.social-step-action.confirm').bind('click', ConfirmReply);
+            }
+        }
+
+        function ConfirmReply() {
+            console.log('confirm reply');
+            SubmitActivity();
+        }
+
+        function ReportPost() {
+            var link = $('#social-link').val();
+            var win = window.open(link, '_blank');
+            if (win) {
+                win.focus();
+                $('.social-step.disabled').removeClass("disabled");
+                $('.social-step-action.confirm').bind('click', ConfirmReport);
+            }
+        }
+
+        function ConfirmReport() {
+            console.log('confirm report');
+            SubmitActivity();
+        }
+
+        function DownloadContent() {
+            var attachment = $('#social-attach').val();
+            var link = document.createElement('a');
+            document.body.appendChild(link);
+            link.setAttribute('rel', 'nofollow');
+            link.href = attachment;
+            link.click();
+            link.remove();
+            $('.social-step.disabled').removeClass("disabled");
+            $('#social-user-link').prop('readonly', false);
+            $('.social-step-action.confirm').closest('.social-step').addClass("disabled");
+            InitializeShare();
+            //$('.social-step-action.confirm').bind('click', ConfirmPost);
+        }
+
+        function ConfirmPost() {
+            console.log('confirm post');
+            SubmitActivity();
+        }
+
+        function copyToClipboard(content) {
+            var aux = document.createElement("input");
+            aux.setAttribute("value", content);
+            document.body.appendChild(aux);
+            aux.select();
+            document.execCommand("copy");
+            document.body.removeChild(aux);
+        }
+
+        function initializeAttachmentUploader() {
+            var fileInput = $('#uploadAttachment');
+            fileInput.change(function (e) {
+                var media = $(this);
+                e.preventDefault();
+                replyAttachmentFile = this.files[0];
+            });
+        }
+    </script>
+}

@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34723.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DigitalDefender.Application", "DigitalDefender.Application\DigitalDefender.Application.csproj", "{483C0F10-CC38-422F-ABD9-18433D7A80BA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DigitalDefender.Domain", "DigitalDefender.Domain\DigitalDefender.Domain.csproj", "{15656A0D-8B93-4B23-A4A2-5B3616B42783}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DigitalDefender.Test", "DigitalDefender.Test\DigitalDefender.Test.csproj", "{2FF02246-DD6D-4EB0-845D-A4FCAA269162}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DigitalDefender.Infrastracture.Core", "DigitalDefender.Infrastracture.Core\DigitalDefender.Infrastracture.Core.csproj", "{349F9547-A28F-483D-983A-B7AEFBA7CBEE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DigitalDefender.Infrastructure", "DigitalDefender.Infrastructure\DigitalDefender.Infrastructure.csproj", "{0EC71E44-C7F9-4316-A5AE-C346CFB901BE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DigitalDefender.Frontend", "DigitalDefender.Frontend\DigitalDefender.Frontend.csproj", "{99BF0F53-CA81-4C9C-85F9-DB33B717BB80}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Postman", "Postman", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		Postman\DD API Environment.postman_environment.json = Postman\DD API Environment.postman_environment.json
+		Postman\DD Test API Environment.postman_environment.json = Postman\DD Test API Environment.postman_environment.json
+		Postman\Digital Defender.postman_collection.json = Postman\Digital Defender.postman_collection.json
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{483C0F10-CC38-422F-ABD9-18433D7A80BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{483C0F10-CC38-422F-ABD9-18433D7A80BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{483C0F10-CC38-422F-ABD9-18433D7A80BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{483C0F10-CC38-422F-ABD9-18433D7A80BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15656A0D-8B93-4B23-A4A2-5B3616B42783}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15656A0D-8B93-4B23-A4A2-5B3616B42783}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15656A0D-8B93-4B23-A4A2-5B3616B42783}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15656A0D-8B93-4B23-A4A2-5B3616B42783}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2FF02246-DD6D-4EB0-845D-A4FCAA269162}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FF02246-DD6D-4EB0-845D-A4FCAA269162}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FF02246-DD6D-4EB0-845D-A4FCAA269162}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FF02246-DD6D-4EB0-845D-A4FCAA269162}.Release|Any CPU.Build.0 = Release|Any CPU
+		{349F9547-A28F-483D-983A-B7AEFBA7CBEE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{349F9547-A28F-483D-983A-B7AEFBA7CBEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{349F9547-A28F-483D-983A-B7AEFBA7CBEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{349F9547-A28F-483D-983A-B7AEFBA7CBEE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0EC71E44-C7F9-4316-A5AE-C346CFB901BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0EC71E44-C7F9-4316-A5AE-C346CFB901BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0EC71E44-C7F9-4316-A5AE-C346CFB901BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0EC71E44-C7F9-4316-A5AE-C346CFB901BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99BF0F53-CA81-4C9C-85F9-DB33B717BB80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99BF0F53-CA81-4C9C-85F9-DB33B717BB80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99BF0F53-CA81-4C9C-85F9-DB33B717BB80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99BF0F53-CA81-4C9C-85F9-DB33B717BB80}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D32038F1-3D13-4CB5-B95D-E7B39B2054C8}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,94 @@
+body {
+    min-height: 100%;
+    display: block;
+    position: absolute;
+    width: 100%;
+    background-color: var(--ce-defualt-2);
+}
+
+.select2-selection__rendered {
+    line-height: 33.5px !important;
+}
+
+.select2-container .select2-selection--single {
+    height: 37.5px !important;
+    border: 1px solid #ced4da !important;
+}
+
+.select2-selection__arrow {
+    height: 36.5px !important;
+}
+
+.select2-selection__choice__display {
+    color: black;
+    font-weight: 700;
+}
+
+.select2-results__option--selected {
+    background-color: darkgray;
+    font-weight: 700;
+}
+
+.model-select2 {
+    z-index: 9999999 !important;
+}
+
+.icon-select2 {
+    padding-left: 40px;
+}
+
+.table-overflow {
+    overflow: initial;
+}
+
+.login-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.login-separator {
+    border-left: 3px solid white;
+}
+
+.login-logo-container {
+    text-align: right;
+}
+
+@media (max-width: 992px) {
+
+    .login-separator {
+        border-left: 0;
+    }
+
+    .login-logo-container {
+        text-align: center;
+    }
+}
+
+.login-logo-img {
+    width: auto;
+    height: 250px;
+}
+
+.btn-login {
+    color: #fff;
+    background-color: var(--ce-secondary-2);
+    border-color: var(--ce-secondary-2);
+}
+
+.breadcrumb-item.active, .breadcrumb-item + .breadcrumb-item::before, .btn-topbar {
+    color: var(--ce-secondary);
+}
+
+.hamburger-icon span {
+    background-color: var(--ce-secondary);
+}
+
+.topbar-user {
+    background: none;
+}
+
+.navbar-header .user-name-text, .user-name-sub-text {
+    color: black !important;
+}

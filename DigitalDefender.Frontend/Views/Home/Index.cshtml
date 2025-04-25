@@ -1,0 +1,167 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    long activityCount = ViewBag.ActivityCount != null ? (long)ViewBag.ActivityCount : 0;
+}
+
+<div class="banner">
+    <div class="main-cover"></div>
+    <div class="container">
+        <div class="container-description">
+            <div class="container-title">
+                <h1 class="main-title"><span>DIGITAL DEFENDER</span></h1>
+                <h1 class="main-description"><span>SPREADING THE <br>TRUTH ABOUT Palestine</span></h1>
+                @if (activityCount > 0)
+                {
+                    <div class="analytics">
+                        <div class="activities-container">
+                            <span class="analytics-value" id="activities" data-activities="@activityCount"></span>
+                            <div class="activities-description">
+                                <i class="icon fas fa-share-alt"></i>
+                                <div class="activities-description-text">
+                                    activities
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="main-login">
+                @using (Html.BeginForm("Index", "Explore", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="login-container">
+                        <div class="row">
+                            <div class="col-sm-12 login-header">
+                                Enter your email to track progress.<br>No password required 👇
+                            </div>
+                            <div class="col-sm-12 login-element">
+                                <i class="fa fa-envelope icon"></i>
+                                <input class="login-email" name="email" id="email" type="text" placeholder="Email">
+                                <input name="source" id="source" type="hidden" />
+                            </div>
+                            <div class="col-sm-12 login-started">
+                                <button class="get-started" id="submit-get-started" type="submit" disabled><span></span>GET STARTED</button>
+                            </div>
+                            <div class="col-sm-12 col-12 login-separator">
+                                <div class="separator-element col-sm-5"></div>
+                                <div class="col-sm-2 separator-content">or</div>
+                                <div class="separator-element col-sm-5"></div>
+                            </div>
+                            <div class="col-sm-12 login-anonymous">
+                                <button class="anonymous" id="submit-anonymous" type="submit"><span></span>ACCESS ANONYMOUSLY</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="our-features style-two" id="howitworks">
+    <div class="container">
+        <div class="theme-title">
+            How it Works
+        </div>
+    </div>
+    <div class="flex-container">
+        <div class="main-container">
+            <div class="features-container">
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                    <div class="single-feature">
+                        <img src="~/images/view.png" />
+                        <h3>View</h3>
+                        <p>The tool will show you Pro-Palestine content that was collected by our team of social media experts.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                    <div class="single-feature">
+                        <img src="~/images/engage.png" />
+                        <h3>Engage</h3>
+                        <p>Get a pre-set text written by our advocacy specialist team, copy response and comment on the post.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                    <div class="single-feature">
+                        <img src="~/images/report.png" />
+                        <h3>Report</h3>
+                        <p>Help us take down grossly false or anti-Palestine content across social media by reporting it.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                    <div class="single-feature">
+                        <img src="~/images/impact.png" />
+                        <h3>Impact</h3>
+                        <p>Every view, engagment, and report help us advocate Palestine to the world and build a better future.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="video-container">
+                <div class="image-thumbnail"></div>
+                @* <img src="~/images/howitworks.png" /> *@
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="separator"></div>
+    </div>
+</div>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            initializeForm();
+            getDeviceFingerprint();
+            animateValue('.analytics-value', 0, $('#activities').data('activities'), 5000);
+        });
+
+        async function getDeviceFingerprint() {
+            const fp = await FingerprintJS.load();
+            const result = await fp.get();
+            const fingerprint = result.visitorId;
+            $('#source').val(fingerprint);
+        }
+
+        function animateValue(className, start, end, duration) {
+            $(className).each(function () {
+                $(this)
+                    .prop("Counter", start)
+                    .animate(
+                        {
+                            Counter: end,
+                        },
+                        {
+                            duration: duration,
+                            easing: "swing",
+                            step: function (now) {
+                                now = Number(Math.ceil(now)).toLocaleString('en');
+                                $(this).text(now);
+                            },
+                        }
+                    );
+            });
+        }
+
+        function validateSubmit() {
+            var email = $('#email').val();
+            if (validateEmail(email)) {
+                $('#submit-get-started').prop('disabled', false);
+            } else {
+                $('#submit-get-started').prop('disabled', true);
+            }
+        }
+
+        function initializeForm() {
+            $('#email').on('input', function () {
+                validateSubmit();
+            });
+            $('form').submit(function (event) {
+                if (event.originalEvent.submitter.id == 'submit-get-started') {
+                    var email = $('#email').val();
+                    if (email != '' && !isValidEmail(email)) {
+                        event.preventDefault();
+                    }
+                }
+            });
+        }
+    </script>
+}

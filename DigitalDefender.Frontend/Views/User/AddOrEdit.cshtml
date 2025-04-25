@@ -1,0 +1,171 @@
+﻿@using DigitalDefender.Domain.Models.Response
+@using DigitalDefender.Frontend.Helpers
+@inject IDataHelper _dataHelper;
+@inject Microsoft.Extensions.Configuration.IConfiguration _configuration;
+@model UserResponse
+
+@{
+    ViewBag.Title = "User Management";
+    ViewBag.pTitle = "User Management";
+    ViewBag.pageTitle = "User";
+    Layout = "~/Views/Shared/_CMSLayout.cshtml";
+    var roles = (List<RoleResponse>)ViewBag.Roles;
+}
+
+@using (Html.BeginForm("AddOrEdit", "User", FormMethod.Post, new { onsubmit = "return false;" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Guid)
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header align-items-center d-flex">
+                    <h4 class="card-title mb-0 flex-grow-1">Add/Edit Users</h4>
+                </div>
+                <div class="card-body">
+                    <div class="live-preview">
+                        <h5 class="fw-bold mb-3 mt-3">User Details</h5>
+                        <div class="row gy-4">
+                            <div class="col-xxl-4 col-md-6">
+                                <div>
+                                    <label for="FirstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control required" required id="FirstName" name="FirstName" value="@(Model.FirstName)">
+                                </div>
+                            </div>
+                            <div class="col-xxl-4 col-md-6">
+                                <div>
+                                    <label for="LastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control required" required id="LastName" name="LastName" value="@(Model.LastName)">
+                                </div>
+                            </div>
+                            <div class="col-xxl-4 col-md-6">
+                                <div>
+                                    <label for="Email" class="form-label">Email</label>
+                                    <div class="form-icon">
+                                        <input type="email" class="form-control form-control-icon required" id="Email" name="Email" value="@(Model.Email)">
+                                        <i class="ri-mail-line"></i>
+                                    </div>
+                                    <div id="EmailHelpBlock" class="form-text">
+                                        Your email should be in the format user@digitaldefender.com
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @if (Model.Guid == Guid.Empty)
+                        {
+                            <h5 class="mb-3 fw-bold mt-3">Password Configuration</h5>
+                            <div class="row gy-4">
+                                <div class="col-xxl-4 col-md-6">
+                                    <div>
+                                        <label for="Password" class="form-label">Password</label>
+                                        <input type="password" class="form-control required" id="Password" name="Password" value="" required>
+                                    </div>
+                                </div>
+                                <div class="col-xxl-4 col-md-6">
+                                    <div>
+                                        <label for="ConfirmPassword" class="form-label">Confirm Password</label>
+                                        <input type="password" class="form-control required" id="ConfirmPassword" name="ConfirmPassword" value="" required>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="row mt-4">
+                            <div class="col-lg-12">
+                                <div class="text-end">
+                                    <button type="submit" onclick="SubmitForm($('form'));" class="btn btn-success">Submit</button>
+                                    <a href="@Url.Action("Index", "User")" class="btn btn-danger">Cancel</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section scripts {
+    <!-- App js -->
+    <script src="~/js/app.js"></script>
+    <script src="~/js/prism.js"></script>
+    <script src="~/js/jquery.validate.min.js"></script>
+    <script>
+
+        $(document).ready(function () {
+            initFileUploader();
+
+            $("form").validate({
+                rules: {
+                    FirstName: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 15
+                    },
+                    LastName: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 15
+                    },
+                    Password: {
+                        minlength: 6,
+                        maxlength: 15
+                    },
+                    ConfirmPassword: {
+                        minlength: 6,
+                        maxlength: 15,
+                        equalTo: "#Password"
+                    },
+                    Email: {
+                        required: true,
+                        email: true
+                    },
+                },
+                messages: {
+                    FirstName: "Please enter a valid character length!",
+                    LastName: "Please enter a valid character length!",
+                    Password: "Please enter at least 6 characters!",
+                    Email: "Please specify a valid email address"
+                },
+                errorElement: "em",
+
+                highlight: function (element, errorClass, validClass) {
+                    $(element).parents(".col-sm-5").addClass("has-error").removeClass("has-success");
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    $(element).parents(".col-sm-5").addClass("has-success").removeClass("has-error");
+                }
+            });
+        });
+
+        function SubmitForm(form) {
+            if (form.valid()) {
+                var _formObj = ObjectifyForm($(form).serializeArray());
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("AddOrEdit", "User")' + "?__RequestVerificationToken=" + $('input[name="__RequestVerificationToken"]').val(),
+                    data: _formObj,
+                    success: function (data) {
+                        if (data.success) {
+                            GenerateAlert(data.message, "success");
+                            window.location.href = "/User/Index";
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }
+            return false;
+        }
+    </script>
+}

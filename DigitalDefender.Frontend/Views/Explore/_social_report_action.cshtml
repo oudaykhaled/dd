@@ -1,0 +1,46 @@
+﻿@using DigitalDefender.Infrastructure.Models
+@model SocialEmbedModel
+
+<div class="social-step">
+    <div class="social-step-number">
+        1
+    </div>
+    <div>Open the post by clicking the button below.</div>
+</div>
+<div class="social-step">
+    <div class="social-step-number">
+        2
+    </div>
+    <div>Tap the three dots icon (⋯) located at the top of the post.</div>
+</div>
+<div class="social-step">
+    <div class="social-step-number">
+        3
+    </div>
+    <div class="">Click '<strong><font color="#9b0d0d">Report</font></strong>'.</div>
+</div>
+<div class="social-step">
+    <div class="social-step-number">
+        4
+    </div>
+    <div class="">Select ‘<strong>Hate speech or symbols</strong>’ as type of issue.</div>
+</div>
+<div class="social-step">
+    <div class="social-step-number">
+        5
+    </div>
+    <div class="">Click ‘<strong>Submit report</strong>’.</div>
+</div>
+<div class="social-step">
+    <button onclick="ReportPost()" class="social-step-action">Report on @(Model.SocialType.ToString())</button>
+</div>
+<div class="social-step disabled">
+    <div class="social-step-number">
+        6
+    </div>
+    <div class=""<strong>Confirm Report</strong>" to confirm that you reported the post.</div>
+</div>
+<div class="social-step disabled">
+    <button class="social-step-action confirm" style="background: #9b0d0d;">Confirm Report</button>
+</div>
+<input id="social-link" type="hidden" value="@Model.Link" />

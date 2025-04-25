@@ -1,0 +1,59 @@
+﻿@using DigitalDefender.Domain.Models.Response
+@using DigitalDefender.Frontend.Helpers
+@using DigitalDefender.Infrastructure.Models
+@inject ISocialUrlValidator _socialUrlValidator
+@model PostResponse
+
+@{
+    Layout = null;
+    SocialEmbedModel socialEmbedModel = ViewBag.SocialEmbed != null ? (SocialEmbedModel)ViewBag.SocialEmbed : new SocialEmbedModel();
+    bool readOnly = ViewBag.ReadOnly != null ? (bool)ViewBag.ReadOnly : false;
+}
+
+@using (Html.BeginForm("EditLinkPost", "Post", FormMethod.Post, new { onsubmit = "return false;", id = "editPostLinkForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    if (Model != null)
+    {
+        <input type="hidden" name="Guid" value="@Model.Guid" />
+    }
+    <div class="modal fade" id="editPostLinkModal" tabindex="-1" aria-labelledby="editPostLinkModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0">
+                <div class="modal-header p-3 bg-soft-info">
+                    <h5 class="modal-title" id="editPostLinkModalLabel">Edit Link Post</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <!--end col-->
+                        <div class="col-lg-12 control-container">
+                            <label for="Link" class="form-label">Post Link*</label>
+                            <input type="text" @(readOnly ? "readonly" : "") class="form-control required" id="Link" name="Link"
+                                   placeholder="Post link" value="@(Model != null ? Model.Link : "")">
+                        </div>
+                        <!--end col-->
+                        <div class="mt-4">
+                            <div class="hstack gap-2 justify-content-end">
+                                <button type="button" class="btn btn-light"
+                                        data-bs-dismiss="modal">
+                                    Close
+                                </button>
+                                @if (!readOnly)
+                                {
+                                    <button type="button" id="confirm-submit" class="btn btn-success">Edit Link Post</button>
+                                }
+                            </div>
+                        </div>
+                        <!--end col-->
+                    </div>
+                    <!--end row-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end add board modal-->
+}

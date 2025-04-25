@@ -1,0 +1,45 @@
+﻿@using DigitalDefender.Frontend.Helpers
+@using DigitalDefender.Infrastructure.Models
+@inject ISocialUrlValidator _socialUrlValidator
+@model SocialType
+
+@{
+    Layout = null;
+    string regex = "", placeHolder = "", buttonText = "";
+}
+<div class="send-post-container">
+    <div class="row">
+        @{
+            regex = _socialUrlValidator.RegexPattern(Model);
+
+            switch (Model)
+            {
+                case SocialType.Instagram:                    
+                    placeHolder = "Instagram content URL";
+                    buttonText = "Submit Instagram content for review";
+                    break;
+                case SocialType.Facebook:
+                    placeHolder = "Facebook content URL";
+                    buttonText = "Submit Facebook content for review";
+                    break;
+                case SocialType.TikTok:
+                    placeHolder = "Tiktok content URL";
+                    buttonText = "Submit Tiktok content for review";
+                    break;
+                case SocialType.Twitter:
+                    placeHolder = "Twitter content URL";
+                    buttonText = "Submit Twitter content for review";
+                    break;
+            }
+        }
+        <div class="col-sm-12 submit-content-text-element">
+            <i class="fa fa-link icon"></i>
+            <input placeholder="@placeHolder" type="text" id="content-link" name="content-link" class="form-control submit-content-text" />
+        </div>
+        <div class="col-sm-12">
+            <button class="submit-content disabled" id="submit-content-action">@buttonText</button>
+        </div>
+        <input type="hidden" name="socialType" id="socialType" value="@((int)Model)" />
+        <input type="hidden" name="regex" id="regex" value="@regex" />
+    </div>
+</div>

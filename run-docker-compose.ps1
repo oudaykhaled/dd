@@ -1,0 +1,1 @@
+docker-compose -p digital-defender -f docker-compose.yml up -d

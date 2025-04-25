@@ -1,0 +1,43 @@
+﻿@using DigitalDefender.Infrastructure.Models
+@model SocialEmbedModel
+
+<div class="social-step">
+    <div class="social-step-number">
+        1
+    </div>
+    <div>Review the content below.</div>
+</div>
+<div class="social-step">
+    <div class="social-content" data-content="@Model.Content">
+        <strong>Content:</strong>
+        <p>@Model.Content</p>
+    </div>
+</div>
+<div class="social-step">
+    <div class="social-step-number">
+        2
+    </div>
+    <div>Click on "<strong>Copy content and Reply on @(Model.SocialType.ToString())</strong>", then paste the reply.</div>
+</div>
+<div class="social-step">
+    <button onclick="CopyContent()" class="social-step-action">Copy content and Reply on @(Model.SocialType.ToString())</button>
+</div>
+<div class="social-step disabled">
+    <div class="social-step-number">
+        3
+    </div>
+    <div>Click on "<strong>Confirm Reply</strong>" to confirm that you posted a quick reply.</div>
+</div>
+<div class="social-step disabled">
+    <div class="container-attachment">
+        <button class="attachment-action">
+            📷 Click to upload a screenshot of your reply (optional)
+            <input class="attachment" type="file" id="uploadAttachment" disabled accept="image/*">
+        </button>
+    </div>
+    @* <i class="attachment-icon fas fa-question" aria-hidden="true"></i> *@
+</div>
+<div class="social-step disabled">
+    <button class="social-step-action confirm">Confirm Reply.</button>
+</div>
+<input id="social-link" type="hidden" value="@Model.Link" />

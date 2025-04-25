@@ -1,0 +1,504 @@
+﻿@inject ISessionHelper _sessionHelper;
+@using DigitalDefender.Domain.Models.Response
+@using DigitalDefender.Frontend.Helpers;
+@using DigitalDefender.Infrastructure.Models
+
+@{
+    ViewBag.Title = "Post Pending List";
+    ViewBag.pTitle = "Post Pending List";
+    ViewBag.pageTitle = "Posts";
+    Layout = "~/Views/Shared/_CMSLayout.cshtml";
+
+    List<PostTypeResponse> postTypes = ViewBag.Types != null ? (List<PostTypeResponse>)ViewBag.Types : new List<PostTypeResponse>();
+    List<SocialTypeResponse> socialTypes = ViewBag.SocialTypes != null ? (List<SocialTypeResponse>)ViewBag.SocialTypes : new List<SocialTypeResponse>();
+}
+
+@section styles {
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+}
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card" id="tasksList">
+            <div class="card-header border-0">
+                <div class="d-flex align-items-center">
+                    <h5 class="card-title mb-0 flex-grow-1">All Posts</h5>
+                </div>
+                <hr />
+                <div class="row mt-2">
+                    <div class="col-md-3 mt-2">
+                        <label for="type" class="form-label">Filter Type</label>
+                        <select class="form-control js-select2" id="type">
+                            <!option value="" selected>All</!option>
+                            @foreach (var postType in postTypes)
+                            {
+                                <!option value="@postType.Id">@postType.Name</!option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mt-2">
+                        <label for="socialType" class="form-label">Filter Social Type</label>
+                        <select class="form-control js-select2" id="socialType">
+                            <!option value="" selected>All</!option>
+                            @foreach (var socialType in socialTypes)
+                            {
+                                <!option value="@socialType.Id">@socialType.Name</!option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table id="dTable" class="table table-bordered dt-responsive nowrap table-striped align-middle" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Link</th>
+                            <th>Type</th>
+                            <th>Social Type</th>
+                            <th>Created On</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div><!--end card-body-->
+        </div><!--end card-->
+    </div><!--end col-->
+</div><!--end row-->
+@section modals {
+    <div id="postModalContainer">
+    </div>
+}
+@section scripts {
+
+    <script>
+        var Popup, dataTable;
+        var attachmentFile;
+
+        function validateRegex(input) {
+            var regexPattern = $('#SocialType').find('option:selected').data('regex');
+            var regex = new RegExp(regexPattern);
+            var value = $(input).val();
+
+            return regex.test(value);
+        }
+
+        function initializePostLink() {
+            $("#Link").on("input", function () {
+                validateLink(this);
+            });
+        }
+
+        function validateLink(input) {
+            if (validateRegex(input)) {
+                $('#confirm-submit').prop('disabled', false);
+                $('#confirm-submit').unbind('click', ConfirmSubmitForm);
+                $('#confirm-submit').bind('click', ConfirmSubmitForm);
+                $('#reject-submit').unbind('click', RejectSubmitForm);
+                $('#reject-submit').bind('click', RejectSubmitForm);
+            }
+            else {
+                $('#confirm-submit').prop('disabled', true);
+                $('#confirm-submit').unbind('click', ConfirmSubmitForm);
+                $('#reject-submit').prop('disabled', true);
+                $('#reject-submit').unbind('click', RejectSubmitForm);
+            }
+        }
+
+        function initializeDialog() {
+            initializeAttachmentUploader();
+            initializeLookup();
+            initializePostLink();
+            initializeSubmit();
+        }
+
+        function initializeAttachmentUploader() {
+            var fileInput = $('#UploadAttachment');
+            fileInput.change(function (e) {
+                var media = $(this);
+                e.preventDefault();
+                attachmentFile = this.files[0];
+            });
+        }
+
+        function initializeLookup() {
+            $('#Type').on('change', function () {
+                var selectedValue = this.value;
+                initializeDialogDisplay(selectedValue);
+            });
+
+            $('#SocialType').on('change', function () {
+                validateLink($('#Link'));
+            });
+
+            var selectedType = $('#Type').val();
+            initializeDialogDisplay(selectedType);
+        }
+
+        function initializeDialogDisplay(selectedType) {
+            if (selectedType == 0) {
+                $('#Link').closest('.control-container').hide();
+                $('.comments').closest('.control-container').hide();
+                $('#SocialType').closest('.control-container').hide();
+                var readonly = $('#ReadOnly').val();
+                if (readonly == 0) {
+                    $('.control-container.embed').hide();
+                    $('.control-container.attachment').show();
+                }
+                else {
+                    $('.control-container.embed').show();
+                    $('.control-container.attachment').hide();
+                }
+
+                $('#UploadAttachment').closest('.control-container').show();
+            }
+            else {
+                if (selectedType == 1) {
+                    $('.comments').closest('.control-container').show();
+                } else {
+                    $('.comments').closest('.control-container').hide();
+                }
+
+                $('#UploadAttachment').closest('.control-container').hide();
+                $('#Link').closest('.control-container').show();
+                $('.control-container.embed').show();
+                $('.control-container.attachment').hide();
+                $('#SocialType').closest('.control-container').show();
+            }
+        }
+
+        function initializeEditLinkDialog() {
+            $('#confirm-submit').unbind('click', ConfirmSubmitEditLinkForm);
+            $('#confirm-submit').bind('click', ConfirmSubmitEditLinkForm);
+        }
+
+        function initializeSubmit() {
+            $('#confirm-submit').unbind('click', ConfirmSubmitForm);
+            $('#confirm-submit').bind('click', ConfirmSubmitForm);
+            $('#reject-submit').unbind('click', RejectSubmitForm);
+            $('#reject-submit').bind('click', RejectSubmitForm);
+        }
+
+        function RejectSubmitForm() {
+            SubmitForm($('form'), true);
+        }
+
+        function ConfirmSubmitForm() {
+            SubmitForm($('form'), false);
+        }
+
+        function SubmitForm(form, rejected) {
+            var type = $('#createPostModal #Type').val();
+            var comment = $('#createPostModal .comments').first().val();
+
+            if (!rejected && !ValidateRequiredInputs("createPostForm")) {
+                GenerateAlert("Please fill required* fields", "error");
+            }
+            else if (!rejected && type == 1 && comment == '') {
+                GenerateAlert("Please fill the first comment", "error");
+            }
+            else {
+                var formData = new FormData(document.querySelector('form'));
+                formData.append('rejected', rejected);
+
+                var _formObj = ObjectifyForm($(form).serializeArray());
+
+                if (attachmentFile !== undefined) {
+                    formData.append('file', attachmentFile);
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("ReviewPost", "Post")',
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                    success: function (data) {
+                        if (data.success) {
+                            dataTable.ajax.reload();
+                            GenerateAlert(data.message, "success");
+                            $("#createPostModal").modal("hide");
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }
+            return false;
+        }
+
+        function ConfirmSubmitEditLinkForm() {
+            SubmitEditLinkForm($('form'));
+        }
+
+        function SubmitEditLinkForm(form) {
+            if (!ValidateRequiredInputs("editPostLinkForm")) {
+                GenerateAlert("Please fill required* fields", "error");
+            }
+            else {
+                var formData = new FormData(document.querySelector('form'));
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("EditLinkPost", "Post")',
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                    success: function (data) {
+                        if (data.success) {
+                            dataTable.ajax.reload();
+                            GenerateAlert(data.message, "success");
+                            $("#editPostLinkModal").modal("hide");
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }
+            return false;
+        }
+
+        function buildFilterData() {
+            var obj = {
+                "type": $("#type").val() != "" ? $("#type").val() : null,
+                "socialType": $("#socialType").val() != "" ? $("#socialType").val() : null,
+                "statusID": @((int)PostStatus.PENDING)
+                                            };
+            return obj;
+        }
+
+        $('#type, #socialType').on('change', function (e) {
+            ApplyFilters();
+            //dataTable.ajax.reload();
+        });
+
+        function ApplyFilters() {
+            $('#dTable').DataTable().destroy();
+            dataTable = $("#dTable").DataTable({
+                "searching": false,
+                "processing": true,
+                "serverSide": true,
+                "ajax": {
+                    "url": "@Url.Action("GetData", "Post")",
+                    "type": "POST",
+                    "datatype": "json",
+                    "data": buildFilterData(),
+                },
+                "aaSorting": [],
+                "columns": [
+                    {
+                        "data": "link",
+                        "render": function (data, type, row) {
+                            return data;
+                        },
+                        "orderable": false,
+                    },
+                    {
+                        "data": "type",
+                        "render": function (data, type, row) {
+                            return data;
+                        },
+                        "orderable": false,
+                    },
+                    {
+                        "data": "socialType",
+                        "render": function (data) {
+                            return data;
+                        },
+                        "orderable": false,
+                    },
+                    {
+                        "data": "createdOn",
+                        "render": function (data) {
+                            return '<span class="text-muted"><i class="ri-time-line align-bottom me-1"></i>' + moment(data).format("DD MMM, YYYY"); + '</span>';
+                        },
+                    },
+                    {
+                        "data": "guid",
+                        "render": function (data, type, row) {
+                            var temp = "<div class=\"dropdown d-inline-block\">";
+                            temp += "<button class=\"btn btn-soft-secondary btn-sm dropdown\" type=\"button\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\"><i class=\"ri-more-fill align-middle\"></i></button>";
+                            temp += "<ul class=\"dropdown-menu dropdown-menu-end\">";
+                            temp += "<li><a class=\"dropdown-item edit-item-btn\" href=\"#\" onclick=\"getPostModal('" + data + "', true)\" data-id=\"" + data + "\"><i class=\" ri-eye-fill align-bottom me-2 text-muted\"></i> View</a></li>";
+
+                            if (row.socialTypeValue == 0 || row.socialTypeValue == 1) {
+                                temp += "<li><a class=\"dropdown-item edit-item-btn\" href=\"#\" onclick=\"getPostLinkModal('" + data + "', false)\" data-id=\"" + data + "\"><i class=\" ri-pencil-fill align-bottom me-2 text-muted\"></i> Edit Link</a></li>";
+                            }
+
+                            temp += "<li><a class=\"dropdown-item edit-item-btn\" href=\"#\" onclick=\"getPostModal('" + data + "', false)\" data-id=\"" + data + "\"><i class=\"ri-find-replace-fill align-bottom me-2 text-muted\"></i> Review</a></li>";
+                            temp += "<li><a href=\"#!\" class=\"dropdown-item remove-item-btn\" onclick=\"Delete('" + data + "')\"><i class=\"ri-delete-bin-fill align-bottom me-2 text-muted\"></i> Delete</a></li>";
+                            temp += "</ul></div>";
+
+                            return temp;
+                        },
+                        "orderable": false,
+                        "searchable": false,
+                        "width": "150px"
+                    }
+                ],
+                "language": {
+                    "search": "",
+                    "emptyTable": "No data found.",
+                    "processing": ""
+                },
+                "bLengthChange": false,
+                responsive: true
+            });
+        }
+
+        $(document).ready(function () {
+            ApplyFilters();
+        });
+
+        function Delete(id) {
+            if (SimpleGeneralConfirm('Are you sure to delete this?', function () {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("Delete", "Post")' + '?id=' + id,
+                    success: function (data) {
+                        if (data.success) {
+                            dataTable.ajax.reload();
+                            GenerateAlert(data.message, "success");
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }));
+        }
+
+        function getRejectModal(id) {
+            getModerationModal(false, id);
+        }
+
+        function getApproveModal(id) {
+            getModerationModal(true, id);
+        }
+
+        function getModerationModal(approved, id) {
+            var message = 'reject';
+            if (approved)
+                message = 'approve';
+
+            if (SimpleGeneralConfirm('Are you sure to ' + message + ' this?', function () {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("Moderate", "Post")',
+                    data: {
+                        approved: approved,
+                        id: id
+                    },
+                    success: function (data) {
+                        if (data.success) {
+                            dataTable.ajax.reload();
+                            GenerateAlert(data.message, "success");
+                        }
+                        else {
+                            GenerateAlert(data.message, "error");
+                        }
+                    },
+                    beforeSend: function () {
+                        ShowLoading();
+                    },
+                    error: function (xhr) {
+                        GenerateAlert("Error occurred. Please try again", "error");
+                    },
+                    complete: function () {
+                        HideLoading();
+                    }
+                });
+            }));
+        }
+
+        function getPostModal(id = null, readOnly) {
+
+            var url = '@Url.Action("GetReviewPost", "Post")';
+
+            if (id != null) {
+                url += '?id=' + id + '&readOnly=' + readOnly;
+            }
+
+            $.ajax({
+                type: "GET",
+                url: url,
+                success: function (data) {
+                    $("#postModalContainer").html(data);
+                    $("#createPostModal").modal("show");
+                    initializeDialog();
+                },
+                beforeSend: function () {
+                    ShowLoading();
+                },
+                error: function (xhr) {
+                    GenerateAlert("Error occurred. Please try again", "error");
+                },
+                complete: function () {
+                    HideLoading();
+                }
+            });
+        }
+
+        function getPostLinkModal(id = null, readOnly) {
+
+            var url = '@Url.Action("GetPostLink", "Post")';
+
+            if (id != null) {
+                url += '?id=' + id + '&readOnly=' + readOnly;
+            }
+
+            $.ajax({
+                type: "GET",
+                url: url,
+                success: function (data) {
+                    $("#postModalContainer").html(data);
+                    $("#editPostLinkModal").modal("show");
+                    initializeEditLinkDialog();
+                },
+                beforeSend: function () {
+                    ShowLoading();
+                },
+                error: function (xhr) {
+                    GenerateAlert("Error occurred. Please try again", "error");
+                },
+                complete: function () {
+                    HideLoading();
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,155 @@
+﻿@using DigitalDefender.Domain.Models.Response
+@using DigitalDefender.Frontend.Helpers
+@using DigitalDefender.Infrastructure.Models
+@inject ISocialUrlValidator _socialUrlValidator
+@model PostResponse
+
+@{
+    Layout = null;
+
+    List<PostTypeResponse> postTypes = ViewBag.Types != null ? (List<PostTypeResponse>)ViewBag.Types : new List<PostTypeResponse>();
+    List<SocialTypeResponse> socialTypes = ViewBag.SocialTypes != null ? (List<SocialTypeResponse>)ViewBag.SocialTypes : new List<SocialTypeResponse>();
+    SocialEmbedModel socialEmbedModel = ViewBag.SocialEmbed != null ? (SocialEmbedModel)ViewBag.SocialEmbed : new SocialEmbedModel();
+    bool readOnly = ViewBag.ReadOnly != null ? (bool)ViewBag.ReadOnly : false;
+    string updatePostDialog = Model.StatusID == (int)PostStatus.APPROVED ? "Update Post" : "Review Post";
+    string updatePost = Model.StatusID == (int)PostStatus.APPROVED ? "Update" : "Review";
+}
+
+@using (Html.BeginForm("ManagePost", "Post", FormMethod.Post, new { onsubmit = "return false;", id = "createPostForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    if (Model != null)
+    {
+        <input type="hidden" name="Guid" value="@Model.Guid" />
+    }
+    <div class="modal fade" id="createPostModal" tabindex="-1" aria-labelledby="createPostModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0">
+                <div class="modal-header p-3 bg-soft-info">
+                    <h5 class="modal-title" id="createPostModalLabel">@(readOnly ? "View Post" : Model.Guid == Guid.Empty ? "Create New Post" : @updatePostDialog)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-lg-12 control-container">
+                            <div>
+                                @if (!readOnly)
+                                {
+                                    <label for="Type" class="form-label">Select Type*</label>
+
+                                    <select class="form-control js-modal-select2 required" name="Type" id="Type">
+                                        @if (postTypes.Count() > 0)
+                                        {
+                                            <!option value="" selected disabled>Select Type</!option>
+                                            foreach (var postType in postTypes)
+                                            {
+                                                <!option @(Model != null && Model.TypeValue == postType.Id ? "Selected" : "") value="@postType.Id">@postType.Name </!option>
+                                            }
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    <label for="Type" class="form-label">Type : @Model.Type</label>
+                                    <input type="hidden" name="Type" id="Type" value="@Model.TypeValue" />
+                                }
+                            </div>
+                        </div>
+                        <div class="col-lg-12 control-container">
+                            <div>
+                                @if (!readOnly)
+                                {
+                                    <label for="SocialType" class="form-label">Select Social Type*</label>
+                                    <select class="form-control js-modal-select2 required" name="SocialType" id="SocialType">
+                                        @if (socialTypes.Count() > 0)
+                                        {
+                                            <!option value="" selected disabled>Select Social Type</!option>
+                                            foreach (var socialType in socialTypes)
+                                            {
+                                                <!option data-regex="@_socialUrlValidator.RegexPattern((SocialType)socialType.Id)" @(Model != null && Model.SocialTypeValue == socialType.Id ? "Selected" : "") value="@socialType.Id">@socialType.Name </!option>
+                                            }
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    <label for="Type" class="form-label">SocialType : @Model.SocialType</label>
+                                    <input type="hidden" name="SocialType" id="SocialType" value="@Model.SocialTypeValue" />
+                                }
+                            </div>
+                        </div>
+                        <!--end col-->
+                        <div class="col-lg-12 control-container">
+                            <label for="Link" class="form-label">Post Link*</label>
+                            <input type="text" @(readOnly ? "readonly" : "") class="form-control required" id="Link" name="Link"
+                                   placeholder="Post link" value="@(Model != null ? Model.Link : "")">
+                        </div>
+                        @if (!readOnly)
+                        {
+                            @if (Model.Guid == Guid.Empty
+                           || (Model.Guid != Guid.Empty && Model.TypeValue == (int)PostType.Post))
+                            {
+                                <div class="col-lg-12 control-container">
+                                    <label for="UploadAttachment" class="form-label">Attachment*</label>
+                                    <input type="file" @(readOnly ? "readonly" : "") class="form-control required" id="UploadAttachment" name="UploadAttachment"
+                                           accept="video/mp4">
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-lg-12 control-container attachment">
+                                <div class="embed-content">
+                                    <div class="social-embed-container">
+                                        <div class="social-embed">
+                                            <video style="width: 100%; height: 100%;" controls controlsList="nodownload">
+                                                <source src="@Url.Action("Get", "Media", new { guid = Model.Attachment})" type="video/mp4">
+                                                Your browser does not support the video tag.
+                                            </video>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        @if (Model.Guid != Guid.Empty && !string.IsNullOrWhiteSpace(Model.Link))
+                        {
+                            <div class="col-lg-12 control-container embed">
+                                <label for="Title" class="form-label">Post</label>
+                                @Html.Partial("~/Views/Post/_postEmbed.cshtml", socialEmbedModel)
+                            </div>
+                        }
+                        <div class="col-lg-12 control-container">
+                            <label for="Comments" class="form-label">Comments*</label>
+                            <textarea @(readOnly ? "readonly" : "") style="margin-bottom: 15px;" rows="3" placeholder="Comment" class="form-control comments" id="Comments[0]" name="Comments[0]">@(Model != null && Model.Comments != null && Model.Comments.Count > 0 ? Model.Comments[0] : "")</textarea>
+                            <textarea @(readOnly ? "readonly" : "") style="margin-bottom: 15px;" rows="3" placeholder="Comment" class="form-control comments" id="Comments[1]" name="Comments[1]">@(Model != null && Model.Comments != null && Model.Comments.Count > 1 ? Model.Comments[1] : "")</textarea>
+                            <textarea @(readOnly ? "readonly" : "") rows="3" placeholder="Comment" class="form-control comments" id="Comments[2]" name="Comments[2]">@(Model != null && Model.Comments != null && Model.Comments.Count > 2 ? Model.Comments[2] : "")</textarea>
+                        </div>
+                        <!--end col-->
+                        <div class="mt-4">
+                            <div class="hstack gap-2 justify-content-end">
+                                <button type="button" class="btn btn-light"
+                                        data-bs-dismiss="modal">
+                                    Close
+                                </button>
+                                @if (!readOnly)
+                                {
+                                    <button type="button" id="confirm-submit" class="btn btn-success">@(Model != null ? @updatePost : "Add") Post</button>
+                                }
+                            </div>
+                        </div>
+                        <!--end col-->
+                    </div>
+                    <!--end row-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end add board modal-->
+}
+
+<script>
+    initModalSelect2();
+</script>

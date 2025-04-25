@@ -1,0 +1,186 @@
+{
+	"info": {
+		"_postman_id": "a46a3888-b72c-46eb-99b1-8457e3ceb719",
+		"name": "Digital Defender",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12563153"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"<string>\",\r\n    \"password\": \"\", // leave empty\r\n    \"device\": \"\",\r\n    \"userAgent\": \"\",\r\n    \"ipAddress\": \"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get social embed",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/social-embed?type=0&socialType=0&UserGuid",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"social-embed"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": "0"
+						},
+						{
+							"key": "socialType",
+							"value": "0"
+						},
+						{
+							"key": "UserGuid",
+							"value": null
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add content",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "UserGuid",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"link\": \"<string>\",\r\n    \"socialType\": 0,\r\n    \"attachment\": \"\",\r\n    \"comments\": [\"<string>\",\"<string>\",\"<string>\"],\r\n    \"ipAddress\": \"\",\r\n    \"userAgent\": \"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/send-content",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"send-content"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Download",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/download/:guid",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"download",
+						":guid"
+					],
+					"variable": [
+						{
+							"key": "guid",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add activity",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "UserGuid",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "postGuid",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "socialType",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "type",
+							"value": "",
+							"type": "text"
+						},
+						{
+							"key": "link",
+							"value": "",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/send-activity",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"send-activity"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
