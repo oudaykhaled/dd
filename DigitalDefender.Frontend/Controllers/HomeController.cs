@@ -11,6 +11,10 @@ using Microsoft.AspNetCore.Authorization;
 using DigitalDefender.Domain.Models.Request;
 using DigitalDefender.Domain.Models.Response;
 using System.Net.Mime;
+using DigitalDefender.Frontend.Views.Home;
+using DigitalDefender.Domain.Entities;
+using NEST;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace DigitalDefender.Frontend.Controllers
 {
@@ -19,16 +23,19 @@ namespace DigitalDefender.Frontend.Controllers
     {
         private readonly IUserService _userService;
         private readonly IActivityService _activityService;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
         public HomeController(ILogEngine logEngine,
             IDataHelper dataHelper,
             ISessionHelper sessionHelper,
             IUserService userService,
-            IActivityService activityService)
+            IActivityService activityService,
+            IHttpContextAccessor httpContextAccessor)
            : base(logEngine, dataHelper, sessionHelper)
         {
             _userService = userService;
             _activityService = activityService;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         [AllowAnonymous]
@@ -51,6 +58,22 @@ namespace DigitalDefender.Frontend.Controllers
             }
 
             return View(new ErrorViewModel { RequestId = System.Diagnostics.Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+
+        public IActionResult About()
+        {
+            return View();
+        }
+
+        public IActionResult Contact()
+        {
+            return View();
+        }
+
+        [Route("health")]
+        public IActionResult HealthCheck()
+        {
+            return Ok("Healthy");
         }
     }
 }
