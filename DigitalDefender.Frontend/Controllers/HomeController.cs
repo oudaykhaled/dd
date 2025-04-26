@@ -71,9 +71,10 @@ namespace DigitalDefender.Frontend.Controllers
         }
 
         [Route("health")]
+        [HttpGet]
         public IActionResult HealthCheck()
         {
-            return Ok("Healthy");
+            return Content("Healthy", "text/plain");
         }
     }
 }
