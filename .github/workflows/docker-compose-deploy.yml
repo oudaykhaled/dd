@@ -34,6 +34,11 @@ jobs:
                 - /home/ec2-user/app_storage/wwwroot:/app/wwwroot
           EOF
       
+      - name: Create Nginx config directory
+        run: |
+          mkdir -p nginx/conf.d
+          mkdir -p nginx/ssl
+      
       - name: Network diagnostics
         run: |
           # Test connectivity to the server
@@ -67,6 +72,12 @@ jobs:
           # Copy necessary files to EC2
           echo "Copying files to server..."
           scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+          
+          # Create directory for Nginx config on the server
+          ssh -i ec2_key.pem ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com "mkdir -p /home/ec2-user/nginx/conf.d /home/ec2-user/nginx/ssl"
+          
+          # Copy Nginx config file to server
+          scp -o ConnectTimeout=60 -i ec2_key.pem nginx/conf.d/default.conf ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/nginx/conf.d/
 
       - name: Deploy to EC2 - Initial Setup
         uses: appleboy/ssh-action@master
@@ -87,7 +98,7 @@ jobs:
             sudo systemctl disable digitaldefender || true
             
             # Kill any processes using our required ports
-            for port in 5142 5500 5501 8080 8081 27017 27020; do
+            for port in 5142 5500 5501 8080 8081 27017 27020 80 443; do
               sudo fuser -k $port/tcp || true
               echo "Released port $port"
             done
@@ -108,6 +119,23 @@ jobs:
               sudo curl -L "https://github.com/docker/compose/releases/download/v2.20.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
               sudo chmod +x /usr/local/bin/docker-compose
               sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
+            fi
+            
+            # Install Certbot for SSL certificates if not installed
+            if ! command -v certbot &> /dev/null; then
+              echo "Installing Certbot..."
+              sudo yum install -y certbot
+            fi
+            
+            # Generate SSL certificates if they don't exist
+            if [ ! -f /home/ec2-user/nginx/ssl/fullchain.pem ]; then
+              echo "Generating SSL certificates..."
+              sudo certbot certonly --standalone --non-interactive --agree-tos -m admin@digitaldefender.army -d digitaldefender.army -d www.digitaldefender.army
+              
+              # Copy certificates to nginx directory
+              sudo cp /etc/letsencrypt/live/digitaldefender.army/fullchain.pem /home/ec2-user/nginx/ssl/
+              sudo cp /etc/letsencrypt/live/digitaldefender.army/privkey.pem /home/ec2-user/nginx/ssl/
+              sudo chmod 644 /home/ec2-user/nginx/ssl/*.pem
             fi
             
             # Extract the source code
@@ -140,24 +168,17 @@ jobs:
             sudo cp /home/ec2-user/docker-compose.override.yml .
             sudo cp /home/ec2-user/Dockerfile .
             
+            # Copy Nginx configuration
+            sudo mkdir -p nginx/conf.d nginx/ssl
+            sudo cp /home/ec2-user/nginx/conf.d/default.conf nginx/conf.d/
+            sudo cp /home/ec2-user/nginx/ssl/*.pem nginx/ssl/ || echo "No SSL certs found, they will be generated later"
+            
+            # Create Docker network if it doesn't exist
+            sudo docker network create shared_network || echo "Network already exists"
+            
+            # Build and start services
             sudo docker-compose -p digital-defender build
-            
-            # Start services
-            echo "Starting Docker Compose services..."
             sudo docker-compose -p digital-defender up -d
-            
-            # Update iptables to forward port 80 to our frontend container port
-            echo "Setting up port forwarding..."
-            sudo iptables -t nat -F PREROUTING
-            sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 5500
-            
-            # Make iptables rule persistent
-            if command -v netfilter-persistent &> /dev/null; then
-              sudo netfilter-persistent save
-            else
-              sudo yum install -y iptables-services
-              sudo service iptables save
-            fi
             
             # Check status of containers
             echo "Verifying deployment..."
@@ -165,5 +186,7 @@ jobs:
             
             # Wait a moment and then check logs
             sleep 10
-            echo "Container logs:"
-            sudo docker logs dd-frontend || echo "Couldn't get container logs, but deployment might still be successful" 
+            echo "Container logs for frontend:"
+            sudo docker logs dd-frontend || echo "Couldn't get container logs, but deployment might still be successful"
+            echo "Container logs for nginx:"
+            sudo docker logs dd-nginx || echo "Couldn't get nginx logs, but deployment might still be successful" 
