@@ -1,6 +1,22 @@
-version: '3.0'
+version: '3.4'
 
 services:
   dd-frontend:
     volumes:
-      - ./app_storage/wwwroot:/app/wwwroot 
+      - ./app_storage/wwwroot:/app/wwwroot
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+  
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - dd-frontend
+    restart: always
+    networks:
+      - shared_network 
