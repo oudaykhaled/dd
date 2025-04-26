@@ -9,16 +9,21 @@ services:
       dockerfile: Dockerfile
     ports:
       - 80:80
+      - 443:443
     depends_on:
       - dd-mongodb
     environment:
         - ConnectionStrings__DigitalDefenderDBContext=mongodb://root:admin@dd-mongodb:27017/digitaldefender?authSource=admin&authMechanism=SCRAM-SHA-256
         - ASPNETCORE_ENVIRONMENT=Production
-        - ASPNETCORE_URLS=http://+:80
-        - ASPNETCORE_HTTP_PORTS=80
+        # We're handling URLS in code using Kestrel configuration
+        # - ASPNETCORE_URLS=http://+:80;https://+:443
+        # - ASPNETCORE_HTTP_PORTS=80
+        # - ASPNETCORE_HTTPS_PORTS=443
         - ASPNETCORE_FORWARDED_HEADERS_ENABLED=true
+        - CERTIFICATE_PASSWORD=SecurePassword123!
     volumes:
       - keys_data:/app/.aspnet/DataProtection-Keys
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     networks:
       - shared_network
             
