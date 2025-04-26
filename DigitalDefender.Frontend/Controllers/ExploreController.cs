@@ -115,6 +115,9 @@ namespace DigitalDefender.Frontend.Controllers
                     case SocialType.TikTok:
                         socialEmbedModel.Embed = await _socialEmbedHelper.GetTiktok(socialEmbedModel.Link);
                         break;
+                    case SocialType.Facebook:
+                        socialEmbedModel.Embed = await _socialEmbedHelper.GetFacebook(socialEmbedModel.Link);
+                        break;
                 }
 
                 return View("_social_embed", socialEmbedModel);

@@ -87,5 +87,30 @@ namespace DigitalDefender.Frontend.Helpers
 
             return result;
         }
+        
+        public async Task<string> GetFacebook(string link)
+        {
+            // Facebook doesn't have a simple OEmbed endpoint like Twitter or TikTok
+            // Instead, we'll generate the embed code directly
+            
+            string result = null;
+            
+            if (!string.IsNullOrWhiteSpace(link))
+            {
+                // Check if the link is a video
+                if (link.Contains("/videos/") || link.Contains("/watch/") || link.Contains("/reel/"))
+                {
+                    // Create a Facebook video embed
+                    result = $"<iframe src=\"https://www.facebook.com/plugins/video.php?height=476&href={Uri.EscapeDataString(link)}&show_text=false&width=380&t=0\" width=\"380\" height=\"476\" style=\"border:none;overflow:hidden\" scrolling=\"no\" frameborder=\"0\" allowfullscreen=\"true\" allow=\"autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share\" allowFullScreen=\"true\"></iframe>";
+                }
+                else
+                {
+                    // Create a Facebook post embed
+                    result = $"<iframe src=\"https://www.facebook.com/plugins/post.php?href={Uri.EscapeDataString(link)}&show_text=true&width=500\" width=\"500\" height=\"687\" style=\"border:none;overflow:hidden\" scrolling=\"no\" frameborder=\"0\" allowfullscreen=\"true\" allow=\"autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share\"></iframe>";
+                }
+            }
+            
+            return result;
+        }
     }
 }

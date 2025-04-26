@@ -50,3 +50,33 @@
 <input id="social-link" type="hidden" value="@Model.Link" />
 <input id="social-attach" type="hidden" value="@Url.Action("Download", "Explore", new { guid = Model.Attachment})" />
 <input type="hidden" name="regex" id="regex" value="@regex" />
+
+<!-- Debug Information Box -->
+<div class="debug-info" style="margin-top: 20px; padding: 15px; border: 1px dashed #ccc; background-color: #f8f9fa; border-radius: 5px; font-family: monospace; font-size: 12px;">
+    <h4 style="margin-top: 0; color: #555; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Post Debug Information</h4>
+    <div style="display: grid; grid-template-columns: 150px 1fr; gap: 5px;">
+        <div style="font-weight: bold;">Post GUID:</div>
+        <div>@Model.Guid</div>
+        
+        <div style="font-weight: bold;">Social Type:</div>
+        <div>@Model.SocialType (@((int)Model.SocialType))</div>
+        
+        <div style="font-weight: bold;">Post Type:</div>
+        <div>@Model.PostType (@((int)Model.PostType))</div>
+        
+        <div style="font-weight: bold;">Has Attachment:</div>
+        <div>@(!string.IsNullOrEmpty(Model.Attachment))</div>
+        
+        <div style="font-weight: bold;">Attachment ID:</div>
+        <div>@(Model.Attachment ?? "N/A")</div>
+        
+        <div style="font-weight: bold;">Link:</div>
+        <div style="word-break: break-all;">@(Model.Link ?? "N/A")</div>
+        
+        <div style="font-weight: bold;">Content Available:</div>
+        <div>@(!string.IsNullOrEmpty(Model.Content))</div>
+        
+        <div style="font-weight: bold;">Regex Pattern:</div>
+        <div style="word-break: break-all;">@regex</div>
+    </div>
+</div>

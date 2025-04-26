@@ -314,6 +314,7 @@ namespace DigitalDefender.Frontend.Controllers
                                 socialEmbedModel.Embed = await _socialEmbedHelper.GetTiktok(socialEmbedModel.Link);
                                 break;
                             case SocialType.Facebook:
+                                socialEmbedModel.Embed = await _socialEmbedHelper.GetFacebook(socialEmbedModel.Link);
                                 ViewBag.AddSocialMessage = !string.IsNullOrWhiteSpace(socialEmbedModel.Link) && socialEmbedModel.Link.ToLower().Contains("/share/");
                                 break;
                         }
