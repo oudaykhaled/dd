@@ -38,34 +38,34 @@ jobs:
         run: |
           # Test connectivity to the server
           echo "Testing network connectivity to server..."
-          ping -c 4 ec2-13-49-224-83.eu-north-1.compute.amazonaws.com || echo "Ping failed but continuing"
+          ping -c 4 ec2-13-60-121-217.eu-north-1.compute.amazonaws.com || echo "Ping failed but continuing"
           
           # Try to reach SSH port
           echo "Testing SSH port connectivity..."
-          nc -zv ec2-13-49-224-83.eu-north-1.compute.amazonaws.com 22 -w 5 || echo "Port check failed but continuing"
+          nc -zv ec2-13-60-121-217.eu-north-1.compute.amazonaws.com 22 -w 5 || echo "Port check failed but continuing"
           
           # Look up DNS
           echo "DNS lookup for server..."
-          nslookup ec2-13-49-224-83.eu-north-1.compute.amazonaws.com || echo "DNS lookup failed but continuing"
+          nslookup ec2-13-60-121-217.eu-north-1.compute.amazonaws.com || echo "DNS lookup failed but continuing"
       
       - name: Copy files with ssh-keyscan
         run: |
           # Create .ssh directory first
           mkdir -p ~/.ssh
           # Accept host key first with timeout
-          ssh-keyscan -H -T 60 ec2-13-49-224-83.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts || echo "SSH keyscan failed but continuing"
+          ssh-keyscan -H -T 60 ec2-13-60-121-217.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts || echo "SSH keyscan failed but continuing"
           
           # Create a compressed archive of the source code
           tar -czf project.tar.gz --exclude=".git" --exclude="bin" --exclude="obj" .
           
           # Try to copy files with extended timeout
           echo "Copying files to server..."
-          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-49-224-83.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
 
       - name: Deploy to EC2 - Initial Setup
         uses: appleboy/ssh-action@master
         with:
-          host: ec2-13-49-224-83.eu-north-1.compute.amazonaws.com
+          host: ec2-13-60-121-217.eu-north-1.compute.amazonaws.com
           username: ec2-user
           key_path: ec2_key.pem
           port: 22
