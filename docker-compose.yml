@@ -8,14 +8,14 @@ services:
       context: ./
       dockerfile: Dockerfile
     ports:
-      - 80:8080
+      - 80:80
     depends_on:
       - dd-mongodb
     environment:
         - ConnectionStrings__DigitalDefenderDBContext=mongodb://root:admin@dd-mongodb:27017/digitaldefender?authSource=admin&authMechanism=SCRAM-SHA-256
         - ASPNETCORE_ENVIRONMENT=Production
-        - ASPNETCORE_URLS=http://+:8080
-        - ASPNETCORE_HTTP_PORTS=8080
+        - ASPNETCORE_URLS=http://+:80
+        - ASPNETCORE_HTTP_PORTS=80
         - ASPNETCORE_FORWARDED_HEADERS_ENABLED=true
     volumes:
       - keys_data:/app/.aspnet/DataProtection-Keys

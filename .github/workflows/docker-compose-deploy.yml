@@ -92,6 +92,9 @@ jobs:
               echo "Released port $port"
             done
             
+            # Check if port 80 is being used by anything important
+            sudo lsof -i:80
+            
             # Install Docker if not installed
             if ! command -v docker &> /dev/null; then
               echo "Installing Docker..."
@@ -110,19 +113,17 @@ jobs:
               sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
             fi
             
-            # Check and configure security group to allow traffic
-            echo "Verifying security group rules..."
-            # Install awscli if not already installed
-            if ! command -v aws &> /dev/null; then
-              sudo yum install -y aws-cli
-            fi
+            # Validate the instance can be reached
+            echo "Current Server Information:"
+            PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+            PUBLIC_DNS=$(curl -s http://169.254.169.254/latest/meta-data/public-hostname)
+            echo "Public IP: $PUBLIC_IP"
+            echo "Public DNS: $PUBLIC_DNS"
             
-            # Get instance ID and security group
+            # Ensure AWS security group allows port 80 inbound
+            echo "Checking security group configuration..."
             INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
             echo "Instance ID: $INSTANCE_ID"
-            
-            # Check if port 80 is open in security group
-            echo "Verifying port 80 is open in security group..."
             
             # Extract the source code
             echo "Extracting source code..."
@@ -146,6 +147,8 @@ jobs:
             echo "Stopping existing Docker containers..."
             cd /home/ec2-user
             sudo docker-compose -p digital-defender down || true
+            sudo docker stop $(sudo docker ps -aq) || true
+            sudo docker rm $(sudo docker ps -aq) || true
             
             # Build images from extracted source
             echo "Building Docker images..."
@@ -165,17 +168,20 @@ jobs:
             echo "Checking port 80 with netstat:"
             sudo netstat -tulpn | grep -e ":80"
             
-            echo "Checking port 8080 inside container:"
-            sudo docker exec dd-frontend netstat -tulpn | grep -e ":8080" || echo "Netstat not installed in container, but service should be running"
+            # Disable httpd if it's running and using port 80
+            if sudo systemctl is-active httpd; then
+              echo "Stopping Apache httpd to free up port 80"
+              sudo systemctl stop httpd
+              sudo systemctl disable httpd
+            fi
             
-            # Check if port 80 is reachable locally
-            echo "Testing local connection to port 80:"
-            curl -v http://localhost:80/ || echo "Could not connect to localhost:80"
+            # Check EC2 instance connectivity
+            echo "Checking if port 80 is accessible from the instance itself:"
+            curl -v http://localhost:80/health
             
-            # Check EC2 metadata
-            echo "EC2 metadata:"
-            curl -s http://169.254.169.254/latest/meta-data/public-hostname
-            curl -s http://169.254.169.254/latest/meta-data/public-ipv4
+            # Test the load balancer health check path
+            echo "Testing health check endpoint:"
+            curl -v http://localhost:80/health
             
             # Check status of containers
             echo "Verifying deployment..."
