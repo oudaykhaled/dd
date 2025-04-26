@@ -48,6 +48,15 @@ jobs:
           echo "DNS lookup for server..."
           nslookup ec2-13-60-121-217.eu-north-1.compute.amazonaws.com || echo "DNS lookup failed but continuing"
       
+      - name: Create deployment package
+        run: |
+          # First create list of files to include
+          find . -type f -not -path "*/\.*" -not -path "*/bin/*" -not -path "*/obj/*" > files_to_include.txt
+          
+          # Create a compressed archive of the source code from the list
+          # Using --no-recursion to avoid file changed errors
+          tar -czf project.tar.gz -T files_to_include.txt
+      
       - name: Copy files with ssh-keyscan
         run: |
           # Create .ssh directory first
@@ -55,10 +64,7 @@ jobs:
           # Accept host key first with timeout
           ssh-keyscan -H -T 60 ec2-13-60-121-217.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts || echo "SSH keyscan failed but continuing"
           
-          # Create a compressed archive of the source code
-          tar -czf project.tar.gz --exclude=".git" --exclude="bin" --exclude="obj" .
-          
-          # Try to copy files with extended timeout
+          # Copy necessary files to EC2
           echo "Copying files to server..."
           scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
 
