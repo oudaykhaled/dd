@@ -32,6 +32,7 @@ jobs:
             dd-frontend:
               volumes:
                 - /home/ec2-user/app_storage/wwwroot:/app/wwwroot
+                - /etc/letsencrypt:/etc/letsencrypt:ro
           EOF
       
       - name: Network diagnostics
@@ -76,7 +77,6 @@ jobs:
           key_path: ec2_key.pem
           port: 22
           command_timeout: 120m
-          script_stop: false
           script: |
             # Stop on errors, but don't exit the entire script on first error
             set +e
@@ -113,12 +113,48 @@ jobs:
               sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
             fi
             
-            # Validate the instance can be reached
+            # Get server information
             echo "Current Server Information:"
             PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
             PUBLIC_DNS=$(curl -s http://169.254.169.254/latest/meta-data/public-hostname)
             echo "Public IP: $PUBLIC_IP"
             echo "Public DNS: $PUBLIC_DNS"
+            
+            # Set domain name for Let's Encrypt certificates
+            DOMAIN="digitaldefender.army"
+            CERT_PATH="/etc/letsencrypt/live/$DOMAIN/fullchain.pem"
+            
+            # Check if Let's Encrypt certificates exist, if not install and create them
+            if [ ! -f "$CERT_PATH" ]; then
+              echo "Let's Encrypt certificates not found. Installing certbot and creating certificates..."
+              
+              # Install certbot
+              sudo yum install -y certbot
+              
+              # Stop any web services using port 80
+              sudo fuser -k 80/tcp || true
+              
+              # Create Let's Encrypt certificates
+              # Note: This will prompt for an email address and agree to ToS
+              # For automatic deployment, use the --non-interactive flag with --agree-tos and --email
+              sudo certbot certonly --standalone --non-interactive --agree-tos --email admin@$DOMAIN -d $DOMAIN
+              
+              # Check if certificate was created successfully
+              if [ -f "$CERT_PATH" ]; then
+                echo "Let's Encrypt certificates created successfully!"
+                
+                # Set proper permissions
+                sudo chmod -R 755 /etc/letsencrypt/archive
+                sudo chmod -R 755 /etc/letsencrypt/live
+              else
+                echo "Failed to create Let's Encrypt certificates. Using HTTP only."
+              fi
+              
+              # Setup auto-renewal
+              echo "0 0,12 * * * root certbot renew --quiet" | sudo tee -a /etc/crontab
+            else
+              echo "Let's Encrypt certificates already exist at $CERT_PATH"
+            fi
             
             # Ensure AWS security group allows port 80 inbound
             echo "Checking security group configuration..."
@@ -131,6 +167,23 @@ jobs:
             sudo rm -rf project || true
             sudo mkdir -p project
             sudo tar -xzf project.tar.gz -C project
+            
+            # Fix HomeController namespace issues
+            echo "Fixing namespace issues in HomeController.cs..."
+            HOMECTRL_PATH="/home/ec2-user/project/DigitalDefender.Frontend/Controllers/HomeController.cs"
+            if [ -f "$HOMECTRL_PATH" ]; then
+              # Create a fixed version of the HomeController.cs file without the problematic namespaces
+              sudo grep -v "using DigitalDefender.Frontend.Views" "$HOMECTRL_PATH" | \
+              grep -v "using DigitalDefender.Domain.Entities" | \
+              grep -v "using NEST" | \
+              grep -v "using static Org.BouncyCastle" > temp_homectrl.cs
+              
+              # Replace the file with our fixed version
+              sudo mv temp_homectrl.cs "$HOMECTRL_PATH"
+              echo "Fixed HomeController.cs namespace issues"
+            else
+              echo "HomeController.cs not found at expected path"
+            fi
             
             # Create required directories for media files with proper permissions
             echo "Creating storage directories..."
@@ -182,6 +235,12 @@ jobs:
             # Test the load balancer health check path
             echo "Testing health check endpoint:"
             curl -v http://localhost:80/health
+            
+            # Check for HTTPS connection if certificate exists
+            if [ -f "$CERT_PATH" ]; then
+              echo "Testing HTTPS connection:"
+              curl -vk https://localhost:443/health || echo "HTTPS test failed but deployment continuing"
+            fi
             
             # Check status of containers
             echo "Verifying deployment..."

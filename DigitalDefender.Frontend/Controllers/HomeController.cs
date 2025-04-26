@@ -11,10 +11,6 @@ using Microsoft.AspNetCore.Authorization;
 using DigitalDefender.Domain.Models.Request;
 using DigitalDefender.Domain.Models.Response;
 using System.Net.Mime;
-using DigitalDefender.Frontend.Views.Home;
-using DigitalDefender.Domain.Entities;
-using NEST;
-using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace DigitalDefender.Frontend.Controllers
 {
