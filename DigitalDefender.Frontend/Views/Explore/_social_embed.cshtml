@@ -15,10 +15,7 @@
             embed = @"<iframe class='instagram-media instagram-media-rendered' id='instagram-embed-0' src='https://www.instagram.com/reel/{0}/embed/captioned/?cr=1&amp;v=14&amp;wp=540' allowtransparency='true' allowfullscreen='true' frameborder='0' height='1041' data-instgrm-payload-id='instagram-media-payload-0' scrolling='no' style='background: white; max-width: 540px; width: calc(100% - 2px); border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px 0px 12px; min-width: 326px; padding: 0px;'></iframe>";
             embed = string.Format(embed, GetInstaId(Model.Link));
             break;
-        case SocialType.Facebook:
-            embed = @"<iframe src='https://www.facebook.com/plugins/video.php?height=476&href={0}&show_text=false&width=380&t=0' width='380' height='476' style='border:none;overflow:hidden' scrolling='no' frameborder='0' allowfullscreen='true' allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share' allowFullScreen='true'></iframe>";
-            embed = string.Format(embed, HttpUtility.UrlEncode(Model.Link));
-            break;
+        // Facebook embed is now handled by SocialEmbedHelper
     }
 }
 <div class="container">
@@ -27,18 +24,25 @@
         <div class="social-embed-container">
             <div class="social-embed">
                 @{
-                    switch (Model.PostType)
+                    if (Model.SocialType == SocialType.Facebook && !string.IsNullOrWhiteSpace(Model.Embed))
                     {
-                        case PostType.Post:
-                            <video controls controlsList="nodownload">
-                                <source src="@Url.Action("Get", "Media", new { guid = Model.Attachment})" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                            break;
-                        case PostType.Reply:
-                        case PostType.Report:
-                            @Html.Raw(embed)
-                            break;
+                        @Html.Raw(Model.Embed)
+                    }
+                    else
+                    {
+                        switch (Model.PostType)
+                        {
+                            case PostType.Post:
+                                <video controls controlsList="nodownload">
+                                    <source src="@Url.Action("Get", "Media", new { guid = Model.Attachment})" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                break;
+                            case PostType.Reply:
+                            case PostType.Report:
+                                @Html.Raw(embed)
+                                break;
+                        }
                     }
                 }
             </div>
