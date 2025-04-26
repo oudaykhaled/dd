@@ -32,8 +32,135 @@ jobs:
             dd-frontend:
               volumes:
                 - /home/ec2-user/app_storage/wwwroot:/app/wwwroot
-                - /etc/letsencrypt:/etc/letsencrypt:ro
           EOF
+          
+          # Create directory for Nginx configuration
+          mkdir -p nginx
+          
+          # Create Nginx configuration file
+          cat > nginx/digitaldefender.conf << EOF
+          server {
+              listen 80;
+              server_name digitaldefender.army www.digitaldefender.army;
+              
+              # Redirect all HTTP requests to HTTPS
+              location / {
+                  return 301 https://\$host\$request_uri;
+              }
+          }
+          
+          server {
+              listen 443 ssl;
+              server_name digitaldefender.army www.digitaldefender.army;
+          
+              # SSL configuration
+              ssl_certificate /etc/letsencrypt/live/digitaldefender.army/fullchain.pem;
+              ssl_certificate_key /etc/letsencrypt/live/digitaldefender.army/privkey.pem;
+              ssl_protocols TLSv1.2 TLSv1.3;
+              ssl_prefer_server_ciphers on;
+              ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384';
+              ssl_session_timeout 1d;
+              ssl_session_cache shared:SSL:50m;
+              
+              # OCSP Stapling
+              ssl_stapling on;
+              ssl_stapling_verify on;
+              
+              # Security headers
+              add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+              add_header X-Content-Type-Options nosniff;
+              add_header X-Frame-Options DENY;
+              add_header X-XSS-Protection "1; mode=block";
+          
+              # Proxy settings
+              location / {
+                  proxy_pass http://localhost:80;
+                  proxy_set_header Host \$host;
+                  proxy_set_header X-Real-IP \$remote_addr;
+                  proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+                  proxy_set_header X-Forwarded-Proto \$scheme;
+                  proxy_set_header X-Forwarded-Host \$host;
+                  
+                  # WebSocket support (if needed)
+                  proxy_http_version 1.1;
+                  proxy_set_header Upgrade \$http_upgrade;
+                  proxy_set_header Connection "upgrade";
+                  
+                  # Timeout settings
+                  proxy_connect_timeout 90;
+                  proxy_send_timeout 90;
+                  proxy_read_timeout 90;
+                  
+                  # Buffer settings for large responses
+                  proxy_buffers 16 32k;
+                  proxy_buffer_size 64k;
+              }
+          }
+          EOF
+          
+          # Create Nginx setup script
+          mkdir -p scripts
+          cat > scripts/setup-nginx.sh << EOF
+          #!/bin/bash
+          
+          # Exit on error
+          set -e
+          
+          echo "Setting up Nginx as SSL termination proxy for Digital Defender..."
+          
+          # Install Nginx if not already installed
+          if ! command -v nginx &> /dev/null; then
+              echo "Installing Nginx..."
+              sudo amazon-linux-extras install nginx1 -y || sudo yum install nginx -y
+          fi
+          
+          # Create Nginx configuration directory if it doesn't exist
+          sudo mkdir -p /etc/nginx/conf.d/
+          
+          # Copy our Nginx configuration
+          echo "Configuring Nginx for Digital Defender..."
+          sudo cp nginx/digitaldefender.conf /etc/nginx/conf.d/
+          
+          # Verify the Nginx configuration
+          echo "Verifying Nginx configuration..."
+          sudo nginx -t
+          
+          # Check if Let's Encrypt certificates exist
+          if [ ! -d "/etc/letsencrypt/live/digitaldefender.army" ]; then
+              echo "Let's Encrypt certificates not found. Installing certbot..."
+              
+              # Install certbot if not already installed
+              if ! command -v certbot &> /dev/null; then
+                  sudo amazon-linux-extras install epel -y || sudo yum install epel-release -y
+                  sudo yum install certbot python3-certbot-nginx -y
+              fi
+              
+              # Stop Nginx temporarily to free up port 80
+              sudo systemctl stop nginx || true
+              
+              # Obtain Let's Encrypt certificate using certbot
+              echo "Obtaining Let's Encrypt certificates..."
+              sudo certbot certonly --standalone -d digitaldefender.army -d www.digitaldefender.army --non-interactive --agree-tos --email admin@digitaldefender.army
+          fi
+          
+          # Ensure proper permissions for certificate files
+          sudo chmod -R 755 /etc/letsencrypt
+          sudo chmod 644 /etc/letsencrypt/live/digitaldefender.army/fullchain.pem || true
+          sudo chmod 640 /etc/letsencrypt/live/digitaldefender.army/privkey.pem || true
+          
+          # Start or restart Nginx
+          echo "Starting Nginx..."
+          sudo systemctl enable nginx
+          sudo systemctl restart nginx
+          
+          # Setup auto-renewal of Let's Encrypt certificates
+          echo "Setting up automatic certificate renewal..."
+          echo "0 3 * * * /usr/bin/certbot renew --quiet && sudo systemctl reload nginx" | sudo tee /etc/cron.d/certbot-renew
+          
+          echo "Nginx setup complete! SSL termination is now handled by Nginx."
+          EOF
+          
+          chmod +x scripts/setup-nginx.sh
       
       - name: Network diagnostics
         run: |
@@ -67,7 +194,7 @@ jobs:
           
           # Copy necessary files to EC2
           echo "Copying files to server..."
-          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile nginx/digitaldefender.conf scripts/setup-nginx.sh ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
 
       - name: Deploy to EC2 - Initial Setup
         uses: appleboy/ssh-action@master
@@ -120,46 +247,10 @@ jobs:
             echo "Public IP: $PUBLIC_IP"
             echo "Public DNS: $PUBLIC_DNS"
             
-            # Set domain name for Let's Encrypt certificates
-            DOMAIN="digitaldefender.army"
-            CERT_PATH="/etc/letsencrypt/live/$DOMAIN/fullchain.pem"
-            
-            # Check if Let's Encrypt certificates exist, if not install and create them
-            if [ ! -f "$CERT_PATH" ]; then
-              echo "Let's Encrypt certificates not found. Installing certbot and creating certificates..."
-              
-              # Install certbot
-              sudo yum install -y certbot
-              
-              # Stop any web services using port 80
-              sudo fuser -k 80/tcp || true
-              
-              # Create Let's Encrypt certificates
-              # Note: This will prompt for an email address and agree to ToS
-              # For automatic deployment, use the --non-interactive flag with --agree-tos and --email
-              sudo certbot certonly --standalone --non-interactive --agree-tos --email admin@$DOMAIN -d $DOMAIN
-              
-              # Check if certificate was created successfully
-              if [ -f "$CERT_PATH" ]; then
-                echo "Let's Encrypt certificates created successfully!"
-                
-                # Set proper permissions
-                sudo chmod -R 755 /etc/letsencrypt/archive
-                sudo chmod -R 755 /etc/letsencrypt/live
-              else
-                echo "Failed to create Let's Encrypt certificates. Using HTTP only."
-              fi
-              
-              # Setup auto-renewal
-              echo "0 0,12 * * * root certbot renew --quiet" | sudo tee -a /etc/crontab
-            else
-              echo "Let's Encrypt certificates already exist at $CERT_PATH"
-            fi
-            
-            # Ensure AWS security group allows port 80 inbound
-            echo "Checking security group configuration..."
-            INSTANCE_ID=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)
-            echo "Instance ID: $INSTANCE_ID"
+            # Create directories for Nginx setup
+            mkdir -p /home/ec2-user/nginx
+            cp /home/ec2-user/digitaldefender.conf /home/ec2-user/nginx/
+            chmod +x /home/ec2-user/setup-nginx.sh
             
             # Extract the source code
             echo "Extracting source code..."
@@ -203,6 +294,11 @@ jobs:
             sudo docker stop $(sudo docker ps -aq) || true
             sudo docker rm $(sudo docker ps -aq) || true
             
+            # Setup Nginx for SSL termination
+            echo "Setting up Nginx for SSL termination..."
+            cd /home/ec2-user
+            sudo ./setup-nginx.sh
+            
             # Build images from extracted source
             echo "Building Docker images..."
             cd /home/ec2-user/project
@@ -236,17 +332,24 @@ jobs:
             echo "Testing health check endpoint:"
             curl -v http://localhost:80/health
             
-            # Check for HTTPS connection if certificate exists
-            if [ -f "$CERT_PATH" ]; then
-              echo "Testing HTTPS connection:"
-              curl -vk https://localhost:443/health || echo "HTTPS test failed but deployment continuing"
-            fi
+            # Check HTTPS with Nginx
+            echo "Testing HTTPS connection through Nginx:"
+            curl -vk https://localhost/health || echo "HTTPS test failed but deployment continuing"
             
             # Check status of containers
             echo "Verifying deployment..."
             sudo docker ps
             
+            # Check Nginx status
+            echo "Checking Nginx status:"
+            sudo systemctl status nginx
+            
             # Wait a moment and then check logs
             sleep 10
-            echo "Container logs:"
-            sudo docker logs dd-frontend || echo "Couldn't get container logs, but deployment might still be successful" 
+            echo "Checking Docker logs:"
+            sudo docker logs dd-frontend --tail 50
+            
+            echo "Checking Nginx logs:"
+            sudo tail -n 50 /var/log/nginx/error.log
+            
+            echo "Deployment complete!" 

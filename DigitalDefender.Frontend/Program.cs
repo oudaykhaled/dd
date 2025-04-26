@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Http.Features;
 using DigitalDefender.Frontend.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.HttpOverrides;
+using System.IO;
 
 namespace DigitalDefender.Frontend
 {
@@ -27,18 +28,26 @@ namespace DigitalDefender.Frontend
 
             ConfigurationManager configuration = builder.Configuration;
 
+            // Configure Kestrel for HTTP only - Nginx will handle HTTPS
+            builder.WebHost.ConfigureKestrel(serverOptions =>
+            {
+                // Listen on HTTP port
+                serverOptions.ListenAnyIP(80);
+                Console.WriteLine("Configured to run in HTTP mode behind Nginx");
+            });
+
             builder.Services.Configure<RegexSetting>(builder.Configuration.GetSection("Regex"));
 
             builder.Services.AddControllers(); // Add support for API controllers
             builder.Services.AddEndpointsApiExplorer();
 
-            // Configure forwarded headers for load balancer
+            // Configure forwarded headers for Nginx reverse proxy
             builder.Services.Configure<ForwardedHeadersOptions>(options =>
             {
                 options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | 
                                          ForwardedHeaders.XForwardedProto | 
                                          ForwardedHeaders.XForwardedHost;
-                // AWS ELB uses specific IP range
+                // Allow trusted networks - since only Nginx will communicate with the app
                 options.KnownNetworks.Clear();
                 options.KnownProxies.Clear();
             });
@@ -107,18 +116,10 @@ namespace DigitalDefender.Frontend
             {
                 app.UseExceptionHandler("/Home/Error");
                 app.UseStatusCodePagesWithReExecute("/Home/Error", "?statusCode={0}");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
+                // Removed HSTS since Nginx will handle HTTPS
             }
 
-            // Only use HTTPS redirection if not explicitly running in HTTP-only mode
-            var urls = Environment.GetEnvironmentVariable("ASPNETCORE_URLS");
-            var isHttpOnly = urls != null && !urls.Contains("https://");
-            
-            if (!isHttpOnly)
-            {
-                app.UseHttpsRedirection();
-            }
+            // No HTTPS redirection needed since Nginx handles that
             
             app.UseStaticFiles();
 
