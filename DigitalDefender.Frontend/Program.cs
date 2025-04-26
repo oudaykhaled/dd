@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.AspNetCore.Http.Features;
 using DigitalDefender.Frontend.Models;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.HttpOverrides;
 
 namespace DigitalDefender.Frontend
 {
@@ -30,6 +31,17 @@ namespace DigitalDefender.Frontend
 
             builder.Services.AddControllers(); // Add support for API controllers
             builder.Services.AddEndpointsApiExplorer();
+
+            // Configure forwarded headers for load balancer
+            builder.Services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | 
+                                         ForwardedHeaders.XForwardedProto | 
+                                         ForwardedHeaders.XForwardedHost;
+                // AWS ELB uses specific IP range
+                options.KnownNetworks.Clear();
+                options.KnownProxies.Clear();
+            });
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -86,6 +98,9 @@ namespace DigitalDefender.Frontend
                 StorageService storageService = (StorageService)scope.ServiceProvider.GetRequiredService<IStorageService>();
                 return storageService.StorageDirectory;
             });
+
+            // Apply forwarded headers early in the pipeline
+            app.UseForwardedHeaders();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

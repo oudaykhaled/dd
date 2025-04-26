@@ -8,7 +8,7 @@ services:
       context: ./
       dockerfile: Dockerfile
     ports:
-      - 5500:8080
+      - 80:8080
     depends_on:
       - dd-mongodb
     environment:
@@ -16,6 +16,7 @@ services:
         - ASPNETCORE_ENVIRONMENT=Production
         - ASPNETCORE_URLS=http://+:8080
         - ASPNETCORE_HTTP_PORTS=8080
+        - ASPNETCORE_FORWARDED_HEADERS_ENABLED=true
     volumes:
       - keys_data:/app/.aspnet/DataProtection-Keys
     networks:
@@ -31,20 +32,6 @@ services:
       - 27020:27017    
     volumes:
       - mongo7_data_7.0-jammy:/data/db
-    networks:
-      - shared_network
-
-  nginx:
-    image: nginx:latest
-    container_name: dd-nginx
-    ports:
-      - 80:80
-      - 443:443
-    volumes:
-      - ./nginx/conf.d:/etc/nginx/conf.d
-      - ./nginx/ssl:/etc/nginx/ssl
-    depends_on:
-      - dd-frontend
     networks:
       - shared_network
 
