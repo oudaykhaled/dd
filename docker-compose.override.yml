@@ -1,0 +1,6 @@
+version: '3.0'
+
+services:
+  dd-frontend:
+    volumes:
+      - ./app_storage/wwwroot:/app/wwwroot 

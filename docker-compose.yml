@@ -8,12 +8,15 @@ services:
       context: ./
       dockerfile: Dockerfile
     ports:
-      - 5500:8080
+      - 8080:8080
       - 5501:8081
     depends_on:
       - dd-mongodb
     environment:
         - ConnectionStrings__DigitalDefenderDBContext=mongodb://root:admin@dd-mongodb:27017/digitaldefender?authSource=admin&authMechanism=SCRAM-SHA-256
+        - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - keys_data:/root/.aspnet/DataProtection-Keys
     networks:
       - shared_network
             
@@ -31,7 +34,9 @@ services:
       - shared_network
 
 volumes:
-  mongo7_data_7.0-jammy:    
+  mongo7_data_7.0-jammy:
+  keys_data:
 networks:
     shared_network:
         name: shared_network
+        external: true
