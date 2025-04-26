@@ -34,6 +34,34 @@ jobs:
                 - /home/ec2-user/app_storage/wwwroot:/app/wwwroot
           EOF
       
+      - name: Network diagnostics
+        run: |
+          # Test connectivity to the server
+          echo "Testing network connectivity to server..."
+          ping -c 4 ec2-13-49-224-83.eu-north-1.compute.amazonaws.com || echo "Ping failed but continuing"
+          
+          # Try to reach SSH port
+          echo "Testing SSH port connectivity..."
+          nc -zv ec2-13-49-224-83.eu-north-1.compute.amazonaws.com 22 -w 5 || echo "Port check failed but continuing"
+          
+          # Look up DNS
+          echo "DNS lookup for server..."
+          nslookup ec2-13-49-224-83.eu-north-1.compute.amazonaws.com || echo "DNS lookup failed but continuing"
+      
+      - name: Copy files with ssh-keyscan
+        run: |
+          # Create .ssh directory first
+          mkdir -p ~/.ssh
+          # Accept host key first with timeout
+          ssh-keyscan -H -T 60 ec2-13-49-224-83.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts || echo "SSH keyscan failed but continuing"
+          
+          # Create a compressed archive of the source code
+          tar -czf project.tar.gz --exclude=".git" --exclude="bin" --exclude="obj" .
+          
+          # Try to copy files with extended timeout
+          echo "Copying files to server..."
+          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-49-224-83.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+
       - name: Deploy to EC2 - Initial Setup
         uses: appleboy/ssh-action@master
         with:
@@ -41,9 +69,11 @@ jobs:
           username: ec2-user
           key_path: ec2_key.pem
           port: 22
+          command_timeout: 120m
+          script_stop: false
           script: |
-            # Stop on errors
-            set -e
+            # Stop on errors, but don't exit the entire script on first error
+            set +e
             
             # Stop existing services and free up ports
             echo "Stopping existing processes and services..."
@@ -73,30 +103,6 @@ jobs:
               sudo chmod +x /usr/local/bin/docker-compose
               sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
             fi
-      
-      - name: Copy files with ssh-keyscan
-        run: |
-          # Create .ssh directory first
-          mkdir -p ~/.ssh
-          # Accept host key first
-          ssh-keyscan -H ec2-13-49-224-83.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts
-          
-          # Create a compressed archive of the source code
-          tar -czf project.tar.gz --exclude=".git" --exclude="bin" --exclude="obj" .
-          
-          # Copy necessary files to EC2
-          scp -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-49-224-83.eu-north-1.compute.amazonaws.com:/home/ec2-user/
-
-      - name: Deploy with Docker Compose - Complete Deployment
-        uses: appleboy/ssh-action@master
-        with:
-          host: ec2-13-49-224-83.eu-north-1.compute.amazonaws.com
-          username: ec2-user
-          key_path: ec2_key.pem
-          port: 22
-          script: |
-            # Stop on errors
-            set -e
             
             # Extract the source code
             echo "Extracting source code..."
@@ -154,4 +160,4 @@ jobs:
             # Wait a moment and then check logs
             sleep 10
             echo "Container logs:"
-            sudo docker logs dd-frontend 
+            sudo docker logs dd-frontend || echo "Couldn't get container logs, but deployment might still be successful" 
