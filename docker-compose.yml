@@ -15,8 +15,10 @@ services:
     environment:
         - ConnectionStrings__DigitalDefenderDBContext=mongodb://root:admin@dd-mongodb:27017/digitaldefender?authSource=admin&authMechanism=SCRAM-SHA-256
         - ASPNETCORE_ENVIRONMENT=Development
+        - ASPNETCORE_URLS=http://+:8080
+        - ASPNETCORE_HTTP_PORTS=8080
     volumes:
-      - keys_data:/root/.aspnet/DataProtection-Keys
+      - keys_data:/app/.aspnet/DataProtection-Keys
     networks:
       - shared_network
             

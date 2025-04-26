@@ -96,7 +96,15 @@ namespace DigitalDefender.Frontend
                 app.UseHsts();
             }
 
-            app.UseHttpsRedirection();
+            // Only use HTTPS redirection if not explicitly running in HTTP-only mode
+            var urls = Environment.GetEnvironmentVariable("ASPNETCORE_URLS");
+            var isHttpOnly = urls != null && !urls.Contains("https://");
+            
+            if (!isHttpOnly)
+            {
+                app.UseHttpsRedirection();
+            }
+            
             app.UseStaticFiles();
 
             app.UseRouting();
