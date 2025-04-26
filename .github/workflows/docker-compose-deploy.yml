@@ -34,22 +34,7 @@ jobs:
                 - /home/ec2-user/app_storage/wwwroot:/app/wwwroot
           EOF
       
-      - name: Setup SSH known hosts
-        run: |
-          # Create .ssh directory first
-          mkdir -p ~/.ssh
-          # Accept host key first
-          ssh-keyscan -H ec2-13-49-224-83.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts
-      
-      - name: Copy files to server
-        run: |
-          # Create a compressed archive of the source code
-          tar -czf project.tar.gz --exclude=".git" --exclude="bin" --exclude="obj" .
-          
-          # Copy necessary files to EC2
-          scp -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-49-224-83.eu-north-1.compute.amazonaws.com:/home/ec2-user/
-
-      - name: Deploy with Docker Compose
+      - name: Deploy to EC2 - Initial Setup
         uses: appleboy/ssh-action@master
         with:
           host: ec2-13-49-224-83.eu-north-1.compute.amazonaws.com
@@ -88,6 +73,30 @@ jobs:
               sudo chmod +x /usr/local/bin/docker-compose
               sudo ln -sf /usr/local/bin/docker-compose /usr/bin/docker-compose
             fi
+      
+      - name: Copy files with ssh-keyscan
+        run: |
+          # Create .ssh directory first
+          mkdir -p ~/.ssh
+          # Accept host key first
+          ssh-keyscan -H ec2-13-49-224-83.eu-north-1.compute.amazonaws.com >> ~/.ssh/known_hosts
+          
+          # Create a compressed archive of the source code
+          tar -czf project.tar.gz --exclude=".git" --exclude="bin" --exclude="obj" .
+          
+          # Copy necessary files to EC2
+          scp -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile ec2-user@ec2-13-49-224-83.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+
+      - name: Deploy with Docker Compose - Complete Deployment
+        uses: appleboy/ssh-action@master
+        with:
+          host: ec2-13-49-224-83.eu-north-1.compute.amazonaws.com
+          username: ec2-user
+          key_path: ec2_key.pem
+          port: 22
+          script: |
+            # Stop on errors
+            set -e
             
             # Extract the source code
             echo "Extracting source code..."
