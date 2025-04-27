@@ -32,16 +32,38 @@ jobs:
             dd-frontend:
               volumes:
                 - /home/ec2-user/app_storage/wwwroot:/app/wwwroot
+              ports:
+                - "8080:80"  # Map container port 80 to host port 8080
+              networks:
+                - shared_network
+              restart: always
+                
+            dd-mongodb:
+              networks:
+                - shared_network
+          
+          networks:
+            shared_network:
+              external: true
           EOF
           
           # Create directory for Nginx configuration
           mkdir -p nginx
           
-          # Create Nginx configuration file
-          cat > nginx/digitaldefender.conf << EOF
+          # Create Nginx configuration file that preserves static files handling
+          cat > nginx/electronicbeez.conf << EOF
+          # Static files location
+          location ~* \.(js|css|png|jpg|jpeg|gif|ico|woff|woff2|ttf|svg|eot|otf|mp4)$ {
+              root /var/www/electronicbeez/wwwroot;
+              expires max;
+              add_header Cache-Control public;
+              access_log off;
+              try_files \$uri =404;
+          }
+          
           server {
               listen 80;
-              server_name digitaldefender.army www.digitaldefender.army;
+              server_name electronicbeez.com www.electronicbeez.com;
               
               # Redirect all HTTP requests to HTTPS
               location / {
@@ -51,11 +73,11 @@ jobs:
           
           server {
               listen 443 ssl;
-              server_name digitaldefender.army www.digitaldefender.army;
+              server_name electronicbeez.com www.electronicbeez.com;
           
-              # SSL configuration
-              ssl_certificate /etc/letsencrypt/live/digitaldefender.army/fullchain.pem;
-              ssl_certificate_key /etc/letsencrypt/live/digitaldefender.army/privkey.pem;
+              # SSL configuration - use existing certificates
+              ssl_certificate /etc/letsencrypt/live/electronicbeez.com/fullchain.pem;
+              ssl_certificate_key /etc/letsencrypt/live/electronicbeez.com/privkey.pem;
               ssl_protocols TLSv1.2 TLSv1.3;
               ssl_prefer_server_ciphers on;
               ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384';
@@ -69,12 +91,15 @@ jobs:
               # Security headers
               add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
               add_header X-Content-Type-Options nosniff;
-              add_header X-Frame-Options DENY;
+              add_header X-Frame-Options SAMEORIGIN;
               add_header X-XSS-Protection "1; mode=block";
+          
+              # Static files
+              include /etc/nginx/conf.d/static-files.conf;
           
               # Proxy settings
               location / {
-                  proxy_pass http://localhost:80;
+                  proxy_pass http://localhost:8080;
                   proxy_set_header Host \$host;
                   proxy_set_header X-Real-IP \$remote_addr;
                   proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
@@ -87,9 +112,9 @@ jobs:
                   proxy_set_header Connection "upgrade";
                   
                   # Timeout settings
-                  proxy_connect_timeout 90;
-                  proxy_send_timeout 90;
-                  proxy_read_timeout 90;
+                  proxy_connect_timeout 300;
+                  proxy_send_timeout 300;
+                  proxy_read_timeout 300;
                   
                   # Buffer settings for large responses
                   proxy_buffers 16 32k;
@@ -98,7 +123,18 @@ jobs:
           }
           EOF
           
-          # Create Nginx setup script
+          # Separate static files config
+          cat > nginx/static-files.conf << EOF
+          location ~* \.(js|css|png|jpg|jpeg|gif|ico|woff|woff2|ttf|svg|eot|otf|mp4)$ {
+              root /var/www/electronicbeez/wwwroot;
+              expires max;
+              add_header Cache-Control public;
+              access_log off;
+              try_files \$uri =404;
+          }
+          EOF
+          
+          # Create Nginx setup script that preserves existing certificates
           mkdir -p scripts
           cat > scripts/setup-nginx.sh << EOF
           #!/bin/bash
@@ -106,7 +142,7 @@ jobs:
           # Exit on error
           set -e
           
-          echo "Setting up Nginx as SSL termination proxy for Digital Defender..."
+          echo "Setting up Nginx as SSL termination proxy for electronicbeez.com..."
           
           # Install Nginx if not already installed
           if ! command -v nginx &> /dev/null; then
@@ -114,24 +150,41 @@ jobs:
               sudo amazon-linux-extras install nginx1 -y || sudo yum install nginx -y
           fi
           
+          # Preserve existing static files if they exist
+          if [ -d "/var/www/electronicbeez" ]; then
+              echo "Preserving existing static files directory..."
+          else
+              echo "Creating static files directory..."
+              sudo mkdir -p /var/www/electronicbeez/wwwroot
+              
+              # Copy static files from the application directory
+              if [ -d "/home/ec2-user/project/DigitalDefender.Frontend/wwwroot" ]; then
+                  echo "Copying static files from project..."
+                  sudo cp -R /home/ec2-user/project/DigitalDefender.Frontend/wwwroot/* /var/www/electronicbeez/wwwroot/
+                  sudo chown -R nginx:nginx /var/www/electronicbeez
+                  sudo chmod -R 755 /var/www/electronicbeez
+              fi
+          fi
+          
           # Create Nginx configuration directory if it doesn't exist
           sudo mkdir -p /etc/nginx/conf.d/
           
           # Copy our Nginx configuration
-          echo "Configuring Nginx for Digital Defender..."
-          sudo cp nginx/digitaldefender.conf /etc/nginx/conf.d/
+          echo "Configuring Nginx for electronicbeez.com..."
+          sudo cp nginx/electronicbeez.conf /etc/nginx/conf.d/
+          sudo cp nginx/static-files.conf /etc/nginx/conf.d/
           
           # Verify the Nginx configuration
           echo "Verifying Nginx configuration..."
           sudo nginx -t
           
-          # Check if Let's Encrypt certificates exist
-          if [ ! -d "/etc/letsencrypt/live/digitaldefender.army" ]; then
-              echo "Let's Encrypt certificates not found. Installing certbot..."
+          # Check if Let's Encrypt certificates exist for electronicbeez.com
+          if [ ! -d "/etc/letsencrypt/live/electronicbeez.com" ]; then
+              echo "Let's Encrypt certificates for electronicbeez.com not found. Installing certbot..."
               
               # Install certbot if not already installed
               if ! command -v certbot &> /dev/null; then
-                  sudo amazon-linux-extras install epel -y || sudo yum install epel-release -y
+                  sudo amazon-linux-extras install epel -y || sudo yum install epel-release -y || true
                   sudo yum install certbot python3-certbot-nginx -y
               fi
               
@@ -140,13 +193,15 @@ jobs:
               
               # Obtain Let's Encrypt certificate using certbot
               echo "Obtaining Let's Encrypt certificates..."
-              sudo certbot certonly --standalone -d digitaldefender.army -d www.digitaldefender.army --non-interactive --agree-tos --email admin@digitaldefender.army
+              sudo certbot certonly --standalone -d electronicbeez.com -d www.electronicbeez.com --non-interactive --agree-tos --email admin@electronicbeez.com
+          else
+              echo "Using existing SSL certificates for electronicbeez.com"
           fi
           
           # Ensure proper permissions for certificate files
           sudo chmod -R 755 /etc/letsencrypt
-          sudo chmod 644 /etc/letsencrypt/live/digitaldefender.army/fullchain.pem || true
-          sudo chmod 640 /etc/letsencrypt/live/digitaldefender.army/privkey.pem || true
+          sudo chmod 644 /etc/letsencrypt/live/electronicbeez.com/fullchain.pem || true
+          sudo chmod 640 /etc/letsencrypt/live/electronicbeez.com/privkey.pem || true
           
           # Start or restart Nginx
           echo "Starting Nginx..."
@@ -194,7 +249,7 @@ jobs:
           
           # Copy necessary files to EC2
           echo "Copying files to server..."
-          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile nginx/digitaldefender.conf scripts/setup-nginx.sh ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile nginx/electronicbeez.conf nginx/static-files.conf scripts/setup-nginx.sh ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
 
       - name: Deploy to EC2 - Initial Setup
         uses: appleboy/ssh-action@master
@@ -208,19 +263,26 @@ jobs:
             # Stop on errors, but don't exit the entire script on first error
             set +e
             
+            # Backup current Nginx configuration
+            echo "Backing up current Nginx configuration..."
+            sudo mkdir -p /root/nginx-backup
+            sudo cp -r /etc/nginx/conf.d /root/nginx-backup/ || true
+            sudo cp /etc/nginx/nginx.conf /root/nginx-backup/ || true
+            
             # Stop existing services and free up ports
             echo "Stopping existing processes and services..."
             sudo systemctl stop digitaldefender || true
             sudo systemctl disable digitaldefender || true
             
-            # Kill any processes using our required ports
-            for port in 80 443 5142 8080 8081 27017 27020; do
+            # Don't kill Nginx - we'll restart it properly later
+            # Kill any processes using our required ports (except Nginx)
+            for port in 5142 8080 8081 27017 27020; do
               sudo fuser -k $port/tcp || true
               echo "Released port $port"
             done
             
-            # Check if port 80 is being used by anything important
-            sudo lsof -i:80
+            # Check if port 8080 is being used by anything important
+            sudo lsof -i:8080 || true
             
             # Install Docker if not installed
             if ! command -v docker &> /dev/null; then
@@ -249,7 +311,8 @@ jobs:
             
             # Create directories for Nginx setup
             mkdir -p /home/ec2-user/nginx
-            cp /home/ec2-user/digitaldefender.conf /home/ec2-user/nginx/
+            cp /home/ec2-user/electronicbeez.conf /home/ec2-user/nginx/
+            cp /home/ec2-user/static-files.conf /home/ec2-user/nginx/
             chmod +x /home/ec2-user/setup-nginx.sh
             
             # Extract the source code
@@ -287,12 +350,23 @@ jobs:
               sudo dd if=/dev/zero of=/home/ec2-user/app_storage/wwwroot/Storage/Video/2024/4/18/11cfc5b3-8b6a-4561-92a8-07ad1faf3f09.mp4 bs=1024 count=10
             fi
             
+            # Copy static assets to the wwwroot directory if it doesn't exist
+            if [ ! -d "/var/www/electronicbeez/wwwroot/js" ]; then
+              echo "Copying static assets from the project to the correct location..."
+              sudo mkdir -p /var/www/electronicbeez/wwwroot
+              sudo cp -R /home/ec2-user/project/DigitalDefender.Frontend/wwwroot/* /var/www/electronicbeez/wwwroot/ || true
+              sudo chown -R nginx:nginx /var/www/electronicbeez
+              sudo chmod -R 755 /var/www/electronicbeez
+            else
+              echo "Static files directory already exists, preserving it."
+            fi
+            
             # Stop and remove existing containers
             echo "Stopping existing Docker containers..."
             cd /home/ec2-user
             sudo docker-compose -p digital-defender down || true
-            sudo docker stop $(sudo docker ps -aq) || true
-            sudo docker rm $(sudo docker ps -aq) || true
+            sudo docker stop dd-frontend dd-mongodb || true
+            sudo docker rm dd-frontend dd-mongodb || true
             
             # Setup Nginx for SSL termination
             echo "Setting up Nginx for SSL termination..."
@@ -314,8 +388,8 @@ jobs:
             sudo docker-compose -p digital-defender up -d
             
             # Verify network connections
-            echo "Checking port 80 with netstat:"
-            sudo netstat -tulpn | grep -e ":80"
+            echo "Checking port 8080 with netstat:"
+            sudo netstat -tulpn | grep -e ":8080"
             
             # Disable httpd if it's running and using port 80
             if sudo systemctl is-active httpd; then
@@ -325,12 +399,8 @@ jobs:
             fi
             
             # Check EC2 instance connectivity
-            echo "Checking if port 80 is accessible from the instance itself:"
-            curl -v http://localhost:80/health
-            
-            # Test the load balancer health check path
-            echo "Testing health check endpoint:"
-            curl -v http://localhost:80/health
+            echo "Checking if port 8080 is accessible from the instance itself:"
+            curl -v http://localhost:8080/health || echo "Health check failed, but continuing"
             
             # Check HTTPS with Nginx
             echo "Testing HTTPS connection through Nginx:"
