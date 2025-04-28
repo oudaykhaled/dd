@@ -42,7 +42,8 @@ jobs:
               environment:
                   - ConnectionStrings__DigitalDefenderDBContext=mongodb://root:admin@dd-mongodb:27017/digitaldefender?authSource=admin&authMechanism=SCRAM-SHA-256
                   - ASPNETCORE_ENVIRONMENT=Production
-                  - ASPNETCORE_URLS=http://+:80
+                  - ASPNETCORE_URLS=http://+:8080
+                  - ASPNETCORE_HTTP_PORTS=8080
                   - ASPNETCORE_FORWARDED_HEADERS_ENABLED=true
               volumes:
                 - keys_data:/app/.aspnet/DataProtection-Keys
@@ -137,7 +138,7 @@ jobs:
           
               # Proxy settings - explicitly use port 8080
               location / {
-                  proxy_pass http://localhost:8080;
+                  proxy_pass http://127.0.0.1:8080;
                   proxy_set_header Host \$host;
                   proxy_set_header X-Real-IP \$remote_addr;
                   proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
