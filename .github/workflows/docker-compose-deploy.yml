@@ -24,6 +24,53 @@ jobs:
       
       - name: Create docker-compose override file
         run: |
+          # Create main docker-compose.yml file with updated port mapping
+          cat > docker-compose.yml << EOF
+          version: '3.0'
+
+          services:
+            dd-frontend:
+              image: digital-defender/frontend:latest
+              container_name: dd-frontend  
+              build: 
+                context: ./
+                dockerfile: Dockerfile
+              ports:
+                - 8080:80
+              depends_on:
+                - dd-mongodb
+              environment:
+                  - ConnectionStrings__DigitalDefenderDBContext=mongodb://root:admin@dd-mongodb:27017/digitaldefender?authSource=admin&authMechanism=SCRAM-SHA-256
+                  - ASPNETCORE_ENVIRONMENT=Production
+                  - ASPNETCORE_URLS=http://+:80
+                  - ASPNETCORE_FORWARDED_HEADERS_ENABLED=true
+              volumes:
+                - keys_data:/app/.aspnet/DataProtection-Keys
+              networks:
+                - shared_network
+                    
+            dd-mongodb:
+              image: mongo:7.0-jammy
+              container_name: dd-mongodb   
+              environment:
+                MONGO_INITDB_ROOT_USERNAME: root
+                MONGO_INITDB_ROOT_PASSWORD: admin
+              ports:
+                - 27020:27017    
+              volumes:
+                - mongo7_data_7.0-jammy:/data/db
+              networks:
+                - shared_network
+
+          volumes:
+            mongo7_data_7.0-jammy:
+            keys_data:
+          networks:
+              shared_network:
+                  name: shared_network
+                  external: true
+          EOF
+          
           # Create docker-compose override with volume mapping
           cat > docker-compose.override.yml << EOF
           version: '3.0'
@@ -32,19 +79,10 @@ jobs:
             dd-frontend:
               volumes:
                 - /home/ec2-user/app_storage/wwwroot:/app/wwwroot
-              ports:
-                - "8080:80"  # Map container port 80 to host port 8080
-              networks:
-                - shared_network
               restart: always
                 
             dd-mongodb:
-              networks:
-                - shared_network
-          
-          networks:
-            shared_network:
-              external: true
+              restart: always
           EOF
           
           # Create directory for Nginx configuration
@@ -97,7 +135,7 @@ jobs:
               # Static files
               include /etc/nginx/conf.d/static-files.conf;
           
-              # Proxy settings
+              # Proxy settings - explicitly use port 8080
               location / {
                   proxy_pass http://localhost:8080;
                   proxy_set_header Host \$host;
@@ -131,6 +169,62 @@ jobs:
               add_header Cache-Control public;
               access_log off;
               try_files \$uri =404;
+          }
+          EOF
+          
+          # Create main nginx config
+          cat > nginx/nginx.conf << EOF
+          user nginx;
+          worker_processes auto;
+          error_log /var/log/nginx/error.log;
+          pid /run/nginx.pid;
+
+          events {
+              worker_connections 1024;
+          }
+
+          http {
+              include             /etc/nginx/mime.types;
+              default_type        application/octet-stream;
+              log_format  main    '\$remote_addr - \$remote_user [\$time_local] "\$request" '
+                                  '\$status \$body_bytes_sent "\$http_referer" '
+                                  '"\$http_user_agent" "\$http_x_forwarded_for"';
+              access_log          /var/log/nginx/access.log main;
+              sendfile            on;
+              keepalive_timeout   65;
+              types_hash_max_size 4096;
+
+              # Main server block
+              server {
+                  listen       80 default_server;
+                  listen       [::]:80 default_server;
+                  server_name  _;
+
+                  # Test page
+                  location = /test.html {
+                      root /tmp;
+                  }
+
+                  # Main application - explicitly use port 8080
+                  location / {
+                      proxy_pass http://localhost:8080;
+                      proxy_http_version 1.1;
+                      proxy_set_header Upgrade \$http_upgrade;
+                      proxy_set_header Connection keep-alive;
+                      proxy_set_header Host \$host;
+                      proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+                      proxy_set_header X-Forwarded-Proto \$scheme;
+                      proxy_cache_bypass \$http_upgrade;
+                      
+                      # Longer timeouts for debugging
+                      proxy_connect_timeout 300s;
+                      proxy_send_timeout 300s;
+                      proxy_read_timeout 300s;
+                  }
+              }
+
+              # Include additional configuration files
+              include /etc/nginx/conf.d/*.conf;
           }
           EOF
           
@@ -173,6 +267,7 @@ jobs:
           echo "Configuring Nginx for electronicbeez.com..."
           sudo cp nginx/electronicbeez.conf /etc/nginx/conf.d/
           sudo cp nginx/static-files.conf /etc/nginx/conf.d/
+          sudo cp nginx/nginx.conf /etc/nginx/
           
           # Verify the Nginx configuration
           echo "Verifying Nginx configuration..."
@@ -249,7 +344,7 @@ jobs:
           
           # Copy necessary files to EC2
           echo "Copying files to server..."
-          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile nginx/electronicbeez.conf nginx/static-files.conf scripts/setup-nginx.sh ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
+          scp -o ConnectTimeout=60 -i ec2_key.pem project.tar.gz docker-compose.yml docker-compose.override.yml Dockerfile nginx/electronicbeez.conf nginx/static-files.conf nginx/nginx.conf scripts/setup-nginx.sh ec2-user@ec2-13-60-121-217.eu-north-1.compute.amazonaws.com:/home/ec2-user/
 
       - name: Deploy to EC2 - Initial Setup
         uses: appleboy/ssh-action@master
@@ -313,6 +408,7 @@ jobs:
             mkdir -p /home/ec2-user/nginx
             cp /home/ec2-user/electronicbeez.conf /home/ec2-user/nginx/
             cp /home/ec2-user/static-files.conf /home/ec2-user/nginx/
+            cp /home/ec2-user/nginx.conf /home/ec2-user/nginx/
             chmod +x /home/ec2-user/setup-nginx.sh
             
             # Extract the source code
@@ -387,7 +483,7 @@ jobs:
             sudo docker-compose -p digital-defender build
             sudo docker-compose -p digital-defender up -d
             
-            # Verify network connections
+            # Verify port is now correctly exposed
             echo "Checking port 8080 with netstat:"
             sudo netstat -tulpn | grep -e ":8080"
             
@@ -396,6 +492,19 @@ jobs:
               echo "Stopping Apache httpd to free up port 80"
               sudo systemctl stop httpd
               sudo systemctl disable httpd
+            fi
+            
+            # Verify container status
+            echo "Checking docker container status:"
+            sudo docker ps -a
+            
+            # Verify if frontend container is running
+            if [ "$(sudo docker ps -q -f name=dd-frontend)" ]; then
+              echo "✅ Frontend container is running"
+            else
+              echo "❌ Frontend container failed to start"
+              echo "Container logs:"
+              sudo docker logs dd-frontend
             fi
             
             # Check EC2 instance connectivity
