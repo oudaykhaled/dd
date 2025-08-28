@@ -17,6 +17,9 @@ using DigitalDefender.Frontend.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.IO;
+using Amazon.S3;
+using Amazon.Extensions.NETCore.Setup;
+using Amazon.Runtime;
 
 namespace DigitalDefender.Frontend
 {
@@ -32,8 +35,8 @@ namespace DigitalDefender.Frontend
             builder.WebHost.ConfigureKestrel(serverOptions =>
             {
                 // Listen on HTTP port
-                serverOptions.ListenAnyIP(80);
-                Console.WriteLine("Configured to run in HTTP mode behind Nginx");
+                serverOptions.ListenAnyIP(8080);
+                Console.WriteLine("Configured to run in HTTP mode on port 8080");
             });
 
             builder.Services.Configure<RegexSetting>(builder.Configuration.GetSection("Regex"));
@@ -76,7 +79,45 @@ namespace DigitalDefender.Frontend
             builder.Services.AddScoped<IPasswordService, PasswordService>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IPostService, PostService>();
-            builder.Services.AddScoped<IStorageService, StorageService>();
+            
+            // Configure AWS S3 with proper credentials and debugging
+            Console.WriteLine("[AWS DEBUG] Configuring AWS S3...");
+            
+            var awsOptions = new AWSOptions
+            {
+                Region = Amazon.RegionEndpoint.GetBySystemName(configuration["S3:Region"] ?? "eu-north-1")
+            };
+            
+            Console.WriteLine($"[AWS DEBUG] Region: {awsOptions.Region}");
+            
+            // Try to get credentials from configuration first
+            var accessKey = configuration["AWS:AccessKey"];
+            var secretKey = configuration["AWS:SecretKey"];
+            var profile = configuration["AWS:Profile"];
+            
+            if (!string.IsNullOrEmpty(accessKey) && !string.IsNullOrEmpty(secretKey))
+            {
+                awsOptions.Credentials = new BasicAWSCredentials(accessKey, secretKey);
+                Console.WriteLine("[AWS DEBUG] Using configured AWS credentials from appsettings");
+            }
+            else if (!string.IsNullOrEmpty(profile))
+            {
+                awsOptions.Profile = profile;
+                Console.WriteLine($"[AWS DEBUG] Using AWS profile: {profile}");
+            }
+            else
+            {
+                Console.WriteLine("[AWS DEBUG] Using default credential chain:");
+                Console.WriteLine("[AWS DEBUG] - Environment variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)");
+                Console.WriteLine("[AWS DEBUG] - ~/.aws/credentials file");
+                Console.WriteLine("[AWS DEBUG] - IAM roles (if running on EC2)");
+            }
+            
+            builder.Services.AddAWSService<IAmazonS3>();
+            builder.Services.AddDefaultAWSOptions(awsOptions);
+            
+            // Use S3 Storage Service exclusively
+            builder.Services.AddScoped<IStorageService, S3StorageService>();
             builder.Services.AddScoped<IMediaService, MediaService>();
             builder.Services.AddScoped<IActivityService, ActivityService>();
             builder.Services.AddScoped<IDataHelper, DataHelper>();
@@ -104,7 +145,7 @@ namespace DigitalDefender.Frontend
             var app = builder.Build();
 
             await app.SeedData((scope) => {
-                StorageService storageService = (StorageService)scope.ServiceProvider.GetRequiredService<IStorageService>();
+                IStorageService storageService = scope.ServiceProvider.GetRequiredService<IStorageService>();
                 return storageService.StorageDirectory;
             });
 

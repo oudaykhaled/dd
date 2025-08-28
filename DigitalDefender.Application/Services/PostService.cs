@@ -184,15 +184,19 @@ namespace DigitalDefender.Application.Services
                     && !x.IsDeleted).FirstOrDefault();
                     if (post != null)
                     {
+                        Console.WriteLine($"[POST UPDATE] Updating post {request.Guid} with attachment: {request.Attachment ?? "NULL"}");
+                        
                         var updateDefinition = Builders<Post>.Update
                             .Set(x => x.ModifiedOn, DateTime.UtcNow)
                             .Set(x => x.Type, request.Type)
                             .Set(x => x.SocialType, request.SocialType)
                             .Set(x => x.Comments, request.Comments)
-                            .Set(x => x.Link, request.Link);
+                            .Set(x => x.Link, request.Link)
+                            .Set(x => x.Attachment, request.Attachment);
                         var Identityfilter = Builders<Post>.Filter.Eq(x => x.Identity, post.Identity);
 
                         await _unitOfWork.GetRepository<Post>().UpdateAsync(Identityfilter, updateDefinition);
+                        Console.WriteLine($"[POST UPDATE] Successfully updated post {request.Guid}");
                         response.Guid = post.PostGuid;
                     }
                 }

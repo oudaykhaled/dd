@@ -16,6 +16,7 @@ namespace DigitalDefender.Domain.Models.Request
         public string Search { get; set; }
         public int? Type { get; set; }
         public int? SocialType { get; set; }
+        public Guid? PostGuid { get; set; }
         public int PageSize { get; set; }
         public int PageNumber { get; set; }
         public OrderType DateDir { get; set; }

@@ -30,29 +30,48 @@ namespace DigitalDefender.Frontend.Controllers
         [HttpGet]
         public async Task<ActionResult> Get([FromRoute] Guid guid)
         {
-            GetMediaRequest _request = Request.FillBaseModel<GetMediaRequest>();
-            _request.Guid = guid;
+            try
+            {
+                GetMediaRequest _request = Request.FillBaseModel<GetMediaRequest>();
+                _request.Guid = guid;
 
-            var response = await _mediaService.Get(_request);
+                var response = await _mediaService.Get(_request);
 
-            if (response == null || response.FullPath == null || !System.IO.File.Exists(response.FullPath))
+                if (response == null || !response.IsS3Storage || string.IsNullOrEmpty(response.S3Key))
+                {
+                    return NotFound();
+                }
+
+                // Download from S3
+                byte[] fileBytes = await _mediaService.DownloadFileAsync(guid);
+                
+                if (fileBytes == null || fileBytes.Length == 0)
+                {
+                    return NotFound();
+                }
+
+                Response.Headers.Append("Accept-Ranges", "bytes");
+                string mimeType = GetMimeMapping(response.Extension);
+
+                if ((Infrastructure.Models.MediaType)response.Type == Infrastructure.Models.MediaType.Video)
+                {
+                    var result = new FileContentResult(fileBytes, mimeType);
+                    result.EnableRangeProcessing = true;
+                    return result;
+                }
+                else
+                {
+                    return new FileContentResult(fileBytes, mimeType);
+                }
+            }
+            catch (FileNotFoundException)
             {
                 return NotFound();
             }
-
-            Response.Headers.Append("Accept-Ranges", "bytes");
-            var fileBytes = System.IO.File.ReadAllBytes(response.FullPath);
-            string mimeType = GetMimeMapping(response.FullPath);
-
-            if ((Infrastructure.Models.MediaType)response.Type == Infrastructure.Models.MediaType.Video)
+            catch (Exception ex)
             {
-                var result = new FileContentResult(fileBytes, mimeType);
-                result.EnableRangeProcessing = true;
-                return result;
-            }
-            else
-            {
-                return new FileContentResult(fileBytes, mimeType);
+                _logEngine.OnException(ex, "MediaController.Get");
+                return StatusCode(500, "An error occurred while retrieving the file.");
             }
         }
     }

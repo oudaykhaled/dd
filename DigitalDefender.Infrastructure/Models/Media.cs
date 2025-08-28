@@ -20,5 +20,7 @@ namespace DigitalDefender.Infrastructure.Models
         public string Name { get; set; }
         public long? Size { get; set; }
         public Guid MediaGuid { get; set; }
+        public bool IsS3Storage { get; set; }
+        public string S3Key { get; set; }
     }
 }

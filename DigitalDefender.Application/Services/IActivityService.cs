@@ -16,5 +16,6 @@ namespace DigitalDefender.Application.Services
         Task<CreateUpdateActivityResponse> Create(CreateActivityRequest request);
         Task<DeleteActivityResponse> Delete(DeleteActivityRequest request);
         Task<SearchActivityResponse> Search(SearchActivityRequest request);
+        Task<ActivityResponse> GetByPostAndUser(Guid postGuid, Guid userGuid);
     }
 }

@@ -206,7 +206,14 @@
                     success: function (data) {
                         if (data.success) {
                             dataTable.ajax.reload();
-                            GenerateAlert(data.message, "success");
+                            
+                            // Show popup with updated post information from database
+                            if (data.updatedPost) {
+                                showUpdatedPostPopup(data.updatedPost);
+                            } else {
+                                GenerateAlert("Post updated successfully!", "success");
+                            }
+                            
                             $("#createPostModal").modal("hide");
                         }
                         else {
@@ -380,6 +387,120 @@
                 complete: function () {
                     HideLoading();
                 }
+            });
+        }
+
+        function showUpdatedPostPopup(updatedPost) {
+            var attachmentStatus = updatedPost.hasAttachment ? 
+                '<span style="color: green; font-weight: bold;">✅ HAS ATTACHMENT</span>' : 
+                '<span style="color: red; font-weight: bold;">❌ NO ATTACHMENT</span>';
+            
+            var attachmentInfo = updatedPost.hasAttachment ? 
+                `<div><strong>Attachment ID:</strong> <code style="background: #f0f0f0; padding: 2px 4px; border-radius: 3px;">${updatedPost.attachment}</code></div>
+                 <div><strong>Download URL:</strong> <a href="/Explore/Download/${updatedPost.attachment}" target="_blank" style="color: #007bff;">/Explore/Download/${updatedPost.attachment}</a></div>` :
+                '<div><strong>Attachment ID:</strong> <em>None</em></div>';
+            
+            var socialTypeText = updatedPost.socialType === 0 ? 'Facebook' : 
+                                updatedPost.socialType === 1 ? 'Instagram' : 
+                                updatedPost.socialType === 2 ? 'TikTok' : 
+                                updatedPost.socialType === 3 ? 'Twitter' : 'Unknown';
+            
+            var postTypeText = updatedPost.postType === 0 ? 'Post' : 
+                              updatedPost.postType === 1 ? 'Reply' : 'Unknown';
+            
+            var popupContent = `
+                <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+                    <h4 style="color: #28a745; margin-bottom: 20px; text-align: center;">
+                        🎉 Post Updated Successfully!
+                    </h4>
+                    
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <h5 style="color: #495057; margin-bottom: 15px; border-bottom: 2px solid #dee2e6; padding-bottom: 8px;">
+                            📊 Updated Post Information (From Database)
+                        </h5>
+                        
+                        <div style="display: grid; grid-template-columns: 140px 1fr; gap: 8px; font-size: 14px;">
+                            <div><strong>Post GUID:</strong></div>
+                            <div><code style="background: #e9ecef; padding: 2px 4px; border-radius: 3px;">${updatedPost.guid}</code></div>
+                            
+                            <div><strong>Link:</strong></div>
+                            <div><a href="${updatedPost.link}" target="_blank" style="color: #007bff; word-break: break-all;">${updatedPost.link}</a></div>
+                            
+                            <div><strong>Social Type:</strong></div>
+                            <div>${socialTypeText} (${updatedPost.socialType})</div>
+                            
+                            <div><strong>Post Type:</strong></div>
+                            <div>${postTypeText} (${updatedPost.postType})</div>
+                            
+                            <div><strong>Created:</strong></div>
+                            <div>${updatedPost.createdOn}</div>
+                            
+                            <div><strong>Modified:</strong></div>
+                            <div>${updatedPost.modifiedOn}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: ${updatedPost.hasAttachment ? '#d4edda' : '#f8d7da'}; padding: 15px; border-radius: 8px; border: 1px solid ${updatedPost.hasAttachment ? '#c3e6cb' : '#f5c6cb'};">
+                        <h5 style="color: ${updatedPost.hasAttachment ? '#155724' : '#721c24'}; margin-bottom: 15px;">
+                            📎 Attachment Status
+                        </h5>
+                        
+                        <div style="margin-bottom: 10px; font-size: 16px;">
+                            ${attachmentStatus}
+                        </div>
+                        
+                        <div style="font-size: 14px;">
+                            ${attachmentInfo}
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                        <h5 style="color: #495057; margin-bottom: 15px; border-bottom: 2px solid #dee2e6; padding-bottom: 8px;">
+                            🗄️ RAW DATABASE DATA (JSON)
+                        </h5>
+                        <pre style="background: #ffffff; border: 1px solid #ced4da; border-radius: 5px; padding: 15px; max-height: 300px; overflow-y: auto; font-size: 11px; margin: 0; white-space: pre-wrap; word-wrap: break-word;"><code>${JSON.stringify(updatedPost, null, 2)}</code></pre>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d;">
+                        This information was fetched from the database after the update to confirm the changes were saved correctly.
+                    </div>
+                </div>
+            `;
+            
+            // Create and show the modal
+            var modalHtml = `
+                <div class="modal fade" id="updatedPostModal" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-xl" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header" style="background: linear-gradient(135deg, #28a745, #20c997); color: white;">
+                                <h5 class="modal-title">Post Update Confirmation</h5>
+                                <button type="button" class="close" data-dismiss="modal" style="color: white; opacity: 0.8;">
+                                    <span>&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                ${popupContent}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-success" data-dismiss="modal">
+                                    ✅ Perfect! Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove existing modal if any
+            $('#updatedPostModal').remove();
+            
+            // Add modal to body and show
+            $('body').append(modalHtml);
+            $('#updatedPostModal').modal('show');
+            
+            // Clean up modal after it's hidden
+            $('#updatedPostModal').on('hidden.bs.modal', function () {
+                $(this).remove();
             });
         }
 
