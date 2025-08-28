@@ -41,18 +41,53 @@
 
                             <div class="avatar-sm flex-shrink-0">
                                 <div class="avatar-title bg-soft-danger text-danger rounded-circle">
-                                    @_sessionHelper.User.FirstName[0]@(!string.IsNullOrWhiteSpace(_sessionHelper.User.LastName) ? _sessionHelper.User.LastName[0] : "")
+                                    @if (_sessionHelper.User != null && !string.IsNullOrEmpty(_sessionHelper.User.FirstName))
+                                    {
+                                        @_sessionHelper.User.FirstName[0]@(!string.IsNullOrWhiteSpace(_sessionHelper.User.LastName) ? _sessionHelper.User.LastName[0] : "")
+                                    }
+                                    else
+                                    {
+                                        <text>U</text>
+                                    }
                                 </div>
                             </div>
                             <span class="text-start ms-xl-2">
-                                <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">@_sessionHelper.User.FirstName @_sessionHelper.User.LastName</span>
-                                <span class="d-none d-xl-block ms-1 fs-12 text-muted user-name-sub-text">@_sessionHelper.Role.Name</span>
+                                <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">
+                                    @if (_sessionHelper.User != null)
+                                    {
+                                        @_sessionHelper.User.FirstName @_sessionHelper.User.LastName
+                                    }
+                                    else
+                                    {
+                                        <text>Guest User</text>
+                                    }
+                                </span>
+                                <span class="d-none d-xl-block ms-1 fs-12 text-muted user-name-sub-text">
+                                    @if (_sessionHelper.Role != null)
+                                    {
+                                        @_sessionHelper.Role.Name
+                                    }
+                                    else
+                                    {
+                                        <text>Guest</text>
+                                    }
+                                </span>
                             </span>
                         </div>
                     </button>
                     <div class="dropdown-menu dropdown-menu-end">
                         <!-- item-->
-                        <h6 class="dropdown-header">Welcome @_sessionHelper.User.FirstName @_sessionHelper.User.LastName!</h6>
+                        <h6 class="dropdown-header">
+                            Welcome 
+                            @if (_sessionHelper.User != null)
+                            {
+                                @_sessionHelper.User.FirstName @_sessionHelper.User.LastName
+                            }
+                            else
+                            {
+                                <text>Guest</text>
+                            }!
+                        </h6>
                         <a class="dropdown-item" href="@Url.Action("Logout", "CMS")">
                             <i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span class="align-middle" data-key="t-logout">Logout</span>
                         </a>

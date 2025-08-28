@@ -15,5 +15,7 @@ namespace DigitalDefender.Domain.Models.Response
         public long? Size { get; set; }
         public int Type { get; set; }
         public Guid Guid { get; set; }
+        public bool IsS3Storage { get; set; }
+        public string S3Key { get; set; }
     }
 }

@@ -8,6 +8,7 @@ using Microsoft.Extensions.Configuration;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -47,10 +48,9 @@ namespace DigitalDefender.Application.Services
                         response.Extension = media.Extension;
                         response.Type = (int)media.MediaType;
                         response.Size = media.Size;
-                        response.FullPath = CombinePaths(_storageService.StorageDirectory, 
-                            media.MediaType + "", 
-                            media.Year + "", media.Month + "", media.Day + "", 
-                            media.MediaGuid + media.Extension);
+                        response.IsS3Storage = true;
+                        response.S3Key = media.S3Key;
+                        response.FullPath = media.S3Key; // For S3, the S3Key is the "path"
                     }
                 }
             }
@@ -75,65 +75,80 @@ namespace DigitalDefender.Application.Services
 
             try
             {
+                Console.WriteLine($"[MEDIA DEBUG] Create called - File: {request.File}, DataSize: {request.Data?.Length ?? 0}, User: {request.UserGuid}");
+                
                 if (!string.IsNullOrWhiteSpace(request.File)
                     && request.Data != null
                     && request.UserGuid != Guid.Empty)
                 {
                     FileHelper fileHelper = new FileHelper();
                     var fileType = fileHelper.GetFileType(request.File);
-                    switch (fileType)
+                    Console.WriteLine($"[MEDIA DEBUG] File type detected: {fileType} for file: {request.File}");
+                    
+                    // Handle all file types, including Other
+                    Media media = new Media();
+                    media.MediaGuid = Guid.NewGuid();
+                    media.Name = media.MediaGuid + Path.GetExtension(request.File);
+                    media.Extension = Path.GetExtension(request.File);
+                    media.MediaType = (MediaType)(int)fileType;
+
+                    media.CreatedOn = DateTime.UtcNow;
+                    media.Year = media.CreatedOn.Year;
+                    media.Month = media.CreatedOn.Month;
+                    media.Day = media.CreatedOn.Day;
+                    media.CreatedBy = request.UserGuid;
+                    media.Size = request.Data.Length;
+                    media.IsS3Storage = true;
+
+                    // Determine folder name based on file type
+                    string folderName = fileType.ToString().ToLower();
+                    
+                    // Create S3 key with organized structure
+                    string s3Key = $"{folderName}/{media.Year}/{media.Month:D2}/{media.Day:D2}/{media.MediaGuid}{media.Extension}";
+                    media.S3Key = s3Key;
+
+                    Console.WriteLine($"[S3 DEBUG] Uploading to S3 - Key: {s3Key}, Size: {request.Data.Length} bytes, MediaGuid: {media.MediaGuid}");
+
+                    // Upload to S3
+                    var uploadedKey = await _storageService.UploadFileAsync(request.Data, s3Key);
+                    
+                    if (!string.IsNullOrEmpty(uploadedKey))
                     {
-                        case FileType.Image:
-                        case FileType.Video:
-                            Media media = new Media();
-                            media.MediaGuid = Guid.NewGuid();
-                            media.Name = media.MediaGuid + Path.GetExtension(request.File);
-                            media.Extension = Path.GetExtension(request.File);
-                            media.MediaType = (MediaType)(int)fileType;
+                        Console.WriteLine($"[S3 SUCCESS] Upload successful - Key: {uploadedKey}, MediaGuid: {media.MediaGuid}");
+                        
+                        // Set relative URL for compatibility (though not used in S3)
+                        media.RelativeUrl = $"/{folderName}/{media.Year}/{media.Month:D2}/{media.Day:D2}";
 
-                            media.CreatedOn = DateTime.UtcNow;
-                            media.Year = media.CreatedOn.Year;
-                            media.Month = media.CreatedOn.Month;
-                            media.Day = media.CreatedOn.Day;
-                            media.CreatedBy = request.UserGuid;
-                            media.Size = request.Data.Length;
+                        Console.WriteLine($"[DATABASE DEBUG] Inserting media record - GUID: {media.MediaGuid}, S3Key: {media.S3Key}");
+                        await _unitOfWork.GetRepository<Media>().InsertAsync(media);
 
-                            string fullPath = Path.Combine(_storageService.StorageDirectory, fileType + "");
-
-                            if (!Directory.Exists(fullPath))
-                                Directory.CreateDirectory(fullPath);
-
-                            fullPath = Path.Combine(fullPath, media.CreatedOn.Year + "");
-
-                            if (!Directory.Exists(fullPath))
-                                Directory.CreateDirectory(fullPath);
-
-                            fullPath = Path.Combine(fullPath, media.CreatedOn.Month + "");
-
-                            if (!Directory.Exists(fullPath))
-                                Directory.CreateDirectory(fullPath);
-
-                            fullPath = Path.Combine(fullPath, media.CreatedOn.Day + "");
-
-                            if (!Directory.Exists(fullPath))
-                                Directory.CreateDirectory(fullPath);
-
-                            string filePath = System.IO.Path.Combine(fullPath, media.MediaGuid + media.Extension);
-                            File.WriteAllBytes(filePath, request.Data);
-
-                            media.RelativeUrl = fullPath.Replace(_storageService.StorageDirectory, "");
-
-                            await _unitOfWork.GetRepository<Media>().InsertAsync(media);
-
-                            response = new CreateUpdateMediaResponse();
-                            response.Guid = media.MediaGuid;
-                            break;
+                        response = new CreateUpdateMediaResponse();
+                        response.Guid = media.MediaGuid;
+                        
+                        Console.WriteLine($"[MEDIA SUCCESS] Media created successfully - GUID: {response.Guid}");
+                        logModel.ExceptionLog(new Exception($"S3 UPLOAD SUCCESS: Key={uploadedKey}, Size={request.Data.Length} bytes, Type={fileType}"));
                     }
+                    else
+                    {
+                        var errorMsg = $"S3 UPLOAD FAILED: uploadedKey is null or empty for s3Key={s3Key}";
+                        Console.WriteLine($"[S3 ERROR] {errorMsg}");
+                        logModel.ExceptionLog(new Exception(errorMsg));
+                        throw new InvalidOperationException(errorMsg);
+                    }
+                }
+                else
+                {
+                    var errorMsg = $"MEDIA CREATE FAILED: Invalid parameters - File: {request.File ?? "NULL"}, DataSize: {request.Data?.Length ?? 0}, UserGuid: {request.UserGuid}";
+                    Console.WriteLine($"[MEDIA ERROR] {errorMsg}");
+                    throw new InvalidOperationException(errorMsg);
                 }
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"[MEDIA ERROR] Exception in Create: {ex.Message}");
+                Console.WriteLine($"[MEDIA ERROR] Stack trace: {ex.StackTrace}");
                 logModel.ExceptionLog(ex);
+                throw; // Re-throw to ensure caller sees the error
             }
             finally
             {
@@ -158,12 +173,28 @@ namespace DigitalDefender.Application.Services
                     && !x.IsDeleted).FirstOrDefault();
                     if (media != null)
                     {
-                        var updateDefinition = Builders<Post>.Update.Set(x => x.IsDeleted, true);
-                        var Identityfilter = Builders<Post>.Filter.Eq(x => x.Identity, media.Identity);
+                        // Delete from S3 if it has an S3 key
+                        if (!string.IsNullOrEmpty(media.S3Key))
+                        {
+                            try
+                            {
+                                await _storageService.DeleteFileAsync(media.S3Key);
+                            }
+                            catch (Exception s3Ex)
+                            {
+                                // Log S3 deletion error but continue with database deletion
+                                logModel.ExceptionLog(new Exception($"Failed to delete file from S3: {s3Ex.Message}", s3Ex));
+                            }
+                        }
 
-                        await _unitOfWork.GetRepository<Post>().UpdateAsync(Identityfilter, updateDefinition);
+                        // Mark as deleted in database
+                        var updateDefinition = Builders<Media>.Update.Set(x => x.IsDeleted, true);
+                        var identityFilter = Builders<Media>.Filter.Eq(x => x.Identity, media.Identity);
+
+                        await _unitOfWork.GetRepository<Media>().UpdateAsync(identityFilter, updateDefinition);
 
                         response.Success = true;
+                        response.Guid = media.MediaGuid;
                     }
                 }
             }
@@ -178,13 +209,33 @@ namespace DigitalDefender.Application.Services
             return response;
         }
 
-        private string CombinePaths(params string[] paths)
+        public async Task<byte[]> DownloadFileAsync(Guid mediaGuid)
         {
-            if (paths == null)
+            var logModel = new LogModel<dynamic, dynamic>(_logEngine);
+            logModel.Input = mediaGuid;
+            logModel.BeginLog();
+
+            try
             {
-                throw new ArgumentNullException("paths");
+                var media = _unitOfWork.GetRepository<Media>().Find(x => x.MediaGuid == mediaGuid
+                && !x.IsDeleted).FirstOrDefault();
+                
+                if (media != null && !string.IsNullOrEmpty(media.S3Key))
+                {
+                    return await _storageService.DownloadFileAsync(media.S3Key);
+                }
+                
+                throw new FileNotFoundException($"Media file not found for GUID: {mediaGuid}");
             }
-            return paths.Aggregate(Path.Combine);
+            catch (Exception ex)
+            {
+                logModel.ExceptionLog(ex);
+                throw;
+            }
+            finally
+            {
+                logModel.EndLog();
+            }
         }
     }
 }

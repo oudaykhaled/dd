@@ -144,7 +144,8 @@ namespace DigitalDefender.Application.Services
                         TypeValue = x.Type,
                         SocialType = Enum.GetName(typeof(SocialType), x.SocialType),
                         Type = Enum.GetName(typeof(PostType), x.Type),
-                        SocialTypeValue = x.SocialType
+                        SocialTypeValue = x.SocialType,
+                        Attachment = x.Attachment
                     }).ToList();
                 }
             }
@@ -169,17 +170,25 @@ namespace DigitalDefender.Application.Services
 
             try
             {
+                Console.WriteLine($"[ACTIVITY DEBUG] Create called - Post: {request.PostGuid}, User: {request.UserGuid}, Type: {request.Type}, SocialType: {request.SocialType}, Attachment: {request.Attachment ?? "NULL"}");
+                
                 if (Enum.IsDefined(typeof(PostType), request.Type)
                     && Enum.IsDefined(typeof(SocialType), request.SocialType)
                     && request.PostGuid != Guid.Empty
                     && request.UserGuid != Guid.Empty)
                 {
+                    Console.WriteLine($"[ACTIVITY DEBUG] Validation passed, looking for post: {request.PostGuid}");
+                    
                     var post = _unitOfWork.GetRepository<Post>().Find(x => x.PostGuid == request.PostGuid).FirstOrDefault();
                     if (post != null)
                     {
+                        Console.WriteLine($"[ACTIVITY DEBUG] Post found: {post.PostGuid}, checking for existing activity");
+                        
                         Activity activity = _unitOfWork.GetRepository<Activity>().Find(x => x.UserGuid == request.UserGuid && x.PostGuid == request.PostGuid).FirstOrDefault();
                         if (activity == null)
                         {
+                            Console.WriteLine($"[ACTIVITY DEBUG] No existing activity found, creating new activity");
+                            
                             activity = new Activity();
                             activity.ActivityGuid = Guid.NewGuid();
                             activity.Link = request.Link;
@@ -191,16 +200,38 @@ namespace DigitalDefender.Application.Services
                             activity.UserGuid = request.UserGuid;
                             activity.PostGuid = request.PostGuid;
 
+                            Console.WriteLine($"[ACTIVITY DEBUG] Inserting activity - GUID: {activity.ActivityGuid}, Attachment: {activity.Attachment ?? "NULL"}");
                             await _unitOfWork.GetRepository<Activity>().InsertAsync(activity);
+                            Console.WriteLine($"[ACTIVITY SUCCESS] Activity inserted successfully");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"[ACTIVITY DEBUG] Existing activity found: {activity.ActivityGuid}, Attachment: {activity.Attachment ?? "NULL"}");
                         }
 
                         response.Guid = activity.ActivityGuid;
+                        
+                        Console.WriteLine($"[ACTIVITY SUCCESS] Activity created/found - GUID: {response.Guid}");
                     }
+                    else
+                    {
+                        Console.WriteLine($"[ACTIVITY ERROR] Post not found: {request.PostGuid}");
+                        throw new InvalidOperationException($"Post not found: {request.PostGuid}");
+                    }
+                }
+                else
+                {
+                    var errorMsg = $"ACTIVITY CREATE FAILED: Invalid parameters - PostType: {request.Type}, SocialType: {request.SocialType}, PostGuid: {request.PostGuid}, UserGuid: {request.UserGuid}";
+                    Console.WriteLine($"[ACTIVITY ERROR] {errorMsg}");
+                    throw new InvalidOperationException(errorMsg);
                 }
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"[ACTIVITY ERROR] Exception in Create: {ex.Message}");
+                Console.WriteLine($"[ACTIVITY ERROR] Stack trace: {ex.StackTrace}");
                 logModel.ExceptionLog(ex);
+                throw; // Re-throw to ensure caller sees the error
             }
             finally
             {
@@ -307,12 +338,62 @@ namespace DigitalDefender.Application.Services
                         Type = Enum.GetName(typeof(PostType), x.Type),
                         TypeValue = x.Type,
                         Link = x.Link,
+                        Attachment = x.Attachment,
                         CreatedOn = x.CreatedOn,
                     }).ToList();
                 }
             }
             catch (Exception ex)
             {
+                logModel.ExceptionLog(ex);
+            }
+            finally
+            {
+                logModel.EndLog();
+            }
+            return response;
+        }
+
+        public async Task<ActivityResponse> GetByPostAndUser(Guid postGuid, Guid userGuid)
+        {
+            ActivityResponse response = null;
+            var logModel = new LogModel<dynamic, dynamic>(_logEngine);
+            logModel.Input = new { PostGuid = postGuid, UserGuid = userGuid };
+            logModel.Output = response;
+            logModel.BeginLog();
+
+            try
+            {
+                Console.WriteLine($"[ACTIVITY DEBUG] Searching for activity - Post: {postGuid}, User: {userGuid}");
+                
+                var activity = _unitOfWork.GetRepository<Activity>().Find(x => 
+                    x.PostGuid == postGuid && 
+                    x.UserGuid == userGuid && 
+                    !x.IsDeleted).FirstOrDefault();
+                    
+                if (activity != null)
+                {
+                    Console.WriteLine($"[ACTIVITY DEBUG] Found activity: {activity.ActivityGuid}, Attachment: {activity.Attachment ?? "NULL"}");
+                    
+                    response = new ActivityResponse();
+                    response.Guid = activity.ActivityGuid;
+                    response.Link = activity.Link;
+                    response.PostLink = activity.PostLink;
+                    response.Attachment = activity.Attachment;
+                    response.TypeValue = activity.Type;
+                    response.SocialTypeValue = activity.SocialType;
+                    response.Type = Enum.GetName(typeof(PostType), activity.Type);
+                    response.SocialType = Enum.GetName(typeof(SocialType), activity.SocialType);
+                    response.CreatedOn = activity.CreatedOn;
+                }
+                else
+                {
+                    Console.WriteLine($"[ACTIVITY DEBUG] No activity found for Post: {postGuid}, User: {userGuid}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[ACTIVITY ERROR] Exception in GetByPostAndUser: {ex.Message}");
                 logModel.ExceptionLog(ex);
             }
             finally

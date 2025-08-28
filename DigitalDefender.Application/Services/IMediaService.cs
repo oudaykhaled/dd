@@ -13,5 +13,6 @@ namespace DigitalDefender.Application.Services
         Task<MediaResponse> Get(GetMediaRequest request);
         Task<CreateUpdateMediaResponse> Create(CreateMediaRequest request);
         Task<DeleteMediaResponse> Delete(DeleteMediaRequest request);
+        Task<byte[]> DownloadFileAsync(Guid mediaGuid);
     }
 }

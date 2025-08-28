@@ -154,6 +154,138 @@ namespace DigitalDefender.API.Controllers
             }
         }
 
+        [HttpGet("debug-post/{postGuid}")]
+        public async Task<IActionResult> DebugPost(Guid postGuid)
+        {
+            try
+            {
+                Console.WriteLine($"[DEBUG] Investigating post: {postGuid}");
+                
+                // Get the post
+                var postResponse = await _postService.Get(new GetPostRequest { Guid = postGuid });
+                if (postResponse == null)
+                {
+                    return NotFound(new { message = "Post not found" });
+                }
+
+                // Get activities for this post
+                var activities = await _activityService.Search(new SearchActivityRequest 
+                { 
+                    PostGuid = postGuid,
+                    PageSize = 10
+                });
+
+                var result = new 
+                {
+                    post = new 
+                    {
+                        guid = postResponse.Guid,
+                        attachment = postResponse.Attachment,
+                        hasAttachment = !string.IsNullOrEmpty(postResponse.Attachment)
+                    },
+                    activities = activities?.Activities?.Select(a => new 
+                    {
+                        guid = a.Guid,
+                        userGuid = a.User?.Guid,
+                        attachment = a.Attachment,
+                        hasAttachment = !string.IsNullOrEmpty(a.Attachment)
+                    }).ToArray() ?? Array.Empty<object>(),
+                    summary = new 
+                    {
+                        postHasAttachment = !string.IsNullOrEmpty(postResponse.Attachment),
+                        activityCount = activities?.Activities?.Count ?? 0,
+                        activitiesWithAttachments = activities?.Activities?.Count(a => !string.IsNullOrEmpty(a.Attachment)) ?? 0
+                    }
+                };
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { error = ex.Message });
+            }
+        }
+
+        [HttpGet("debug-activity/{userGuid}/{postGuid}")]
+        public async Task<IActionResult> DebugActivity(Guid userGuid, Guid postGuid)
+        {
+            try
+            {
+                Console.WriteLine($"[DEBUG] Investigating activity - User: {userGuid}, Post: {postGuid}");
+                
+                // Get the specific activity
+                var activity = await _activityService.GetByPostAndUser(postGuid, userGuid);
+                
+                if (activity == null)
+                {
+                    return NotFound(new { message = "Activity not found", userGuid, postGuid });
+                }
+
+                var result = new 
+                {
+                    activity = new 
+                    {
+                        guid = activity.Guid,
+                        userGuid = userGuid,
+                        postGuid = postGuid,
+                        attachment = activity.Attachment,
+                        hasAttachment = !string.IsNullOrEmpty(activity.Attachment),
+                        link = activity.Link,
+                        createdOn = activity.CreatedOn
+                    },
+                    debug = new 
+                    {
+                        attachmentLength = activity.Attachment?.Length ?? 0,
+                        attachmentIsGuid = Guid.TryParse(activity.Attachment, out _),
+                        timestamp = DateTime.UtcNow
+                    }
+                };
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[DEBUG ERROR] Exception in DebugActivity: {ex.Message}");
+                return StatusCode(500, new { error = ex.Message, userGuid, postGuid });
+            }
+        }
+
+        [HttpGet("test-aws")]
+        public async Task<IActionResult> TestAws()
+        {
+            try
+            {
+                Console.WriteLine("[AWS TEST] Starting AWS credential validation...");
+                
+                var isValid = await _storageService.ValidateCredentialsAsync();
+                
+                if (isValid)
+                {
+                    return Ok(new { 
+                        success = true, 
+                        message = "AWS credentials are valid and bucket is accessible",
+                        bucket = _storageService.StorageDirectory,
+                        storage = _storageService.StorageName
+                    });
+                }
+                else
+                {
+                    return BadRequest(new { 
+                        success = false, 
+                        message = "AWS credentials validation failed - check console for details" 
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[AWS TEST] Exception during validation: {ex.Message}");
+                return StatusCode(500, new { 
+                    success = false, 
+                    message = $"AWS test failed: {ex.Message}" 
+                });
+            }
+        }
+
         [HttpPost("send-activity")]
         public async Task<IActionResult> SendActivity(IFormFile? file, [FromForm] ActivityRequest obj)
         {
@@ -192,6 +324,10 @@ namespace DigitalDefender.API.Controllers
                     {
                         request.Attachment = mediaResponse.Guid.ToString();
                     }
+                    else
+                    {
+                        return BadRequest(new { success = false, message = "File upload failed. Please try again." });
+                    }
                 } else {
                     request.Attachment = "";
                 }
@@ -214,28 +350,40 @@ namespace DigitalDefender.API.Controllers
         [HttpGet("download/{guid}")]
         public async Task<IActionResult> Download([FromRoute] Guid guid)
         {
-            GetMediaRequest request = Request.FillBaseModel<GetMediaRequest>();
-            request.Guid = guid;
+            try
+            {
+                GetMediaRequest request = Request.FillBaseModel<GetMediaRequest>();
+                request.Guid = guid;
 
-            // Retrieve media information
-            var response = await _mediaService.Get(request);
+                // Retrieve media information
+                var response = await _mediaService.Get(request);
 
-            if (response == null || string.IsNullOrEmpty(response.FullPath) || !System.IO.File.Exists(response.FullPath))
+                if (response == null || !response.IsS3Storage || string.IsNullOrEmpty(response.S3Key))
+                {
+                    return NotFound(new { Message = "File not found." });
+                }
+
+                // Download from S3
+                byte[] fileBytes = await _mediaService.DownloadFileAsync(guid);
+                
+                if (fileBytes == null || fileBytes.Length == 0)
+                {
+                    return NotFound(new { Message = "File not found." });
+                }
+
+                var mimeType = GetMimeMapping(response.Extension) ?? "application/octet-stream";
+                var fileName = $"{response.Guid}{response.Extension}";
+
+                return File(fileBytes, mimeType, fileName);
+            }
+            catch (FileNotFoundException)
             {
                 return NotFound(new { Message = "File not found." });
             }
-
-            var memoryStream = new MemoryStream();
-            using (var fileStream = new FileStream(response.FullPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            catch (Exception ex)
             {
-                await fileStream.CopyToAsync(memoryStream);
+                return StatusCode(500, new { Message = "An error occurred while downloading the file." });
             }
-
-            memoryStream.Position = 0;
-            var mimeType = GetMimeMapping(response.FullPath) ?? "application/octet-stream";
-            var fileName = $"{response.Guid}{response.Extension}";
-
-            return File(memoryStream, mimeType, fileName);
         }
 
     }
